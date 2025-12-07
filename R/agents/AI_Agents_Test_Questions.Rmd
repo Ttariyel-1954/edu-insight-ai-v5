@@ -1,0 +1,491 @@
+---
+title: "EDU-INSIGHT AI v5.0 - AI Agent Test Sualları"
+author: "Tariyel Talibov"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+  pdf_document:
+    toc: true
+    toc_depth: '3'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval = FALSE)
+```
+
+# 🎯 AI Agent Test Sualları
+
+Bu sənəd EDU-INSIGHT AI v5.0 sistemindəki 6 AI agent üçün test suallarını ehtiva edir. Hər agent üçün 20 sual hazırlanmışdır ki, agentin müxtəlif aspektlərini test etsin.
+
+---
+
+# 1️⃣ TESTOLOGY AGENT
+
+**Funksionallıq:** Test nəzəriyyəsi, test tərtibatı, psixometriya, sual analizi
+
+## Test Sualları:
+
+```{r testology-questions}
+# TESTOLOGY AGENT - 20 TEST SUALI
+
+# Əsas nəzəriyyə
+"1. Classical Test Theory (CTT) nədir və hansı komponentlərdən ibarətdir?"
+"2. Test validliyi və etibarlılığı arasındakı fərq nədir?"
+"3. Cronbach Alpha əmsalı nəyi ölçür və necə interpretasiya olunur?"
+"4. Test-retest reliability nədir və necə hesablanır?"
+"5. Parallel forms reliability metodunu izah edin"
+
+# Test tərtibatı
+"6. 30 suallıq riyaziyyat testi üçün blueprint tərtib et"
+"7. Test spesifikasiya cədvəli nədir və necə hazırlanır?"
+"8. Çətinlik və diferensiyasiya indekslərini izah et"
+"9. Distractorların effektivliyini necə qiymətləndirmək olar?"
+"10. Multiple choice suallarında cavab variantlarının optimal sayı neçədir?"
+
+# Psixometriya
+"11. KR-20 və KR-21 formullarını izah edin və onlar arasındakı fərqi göstərin"
+"12. Split-half reliability metodunu və Spearman-Brown düzəlişini izah et"
+"13. Ferguson deltası nədir və necə hesablanır?"
+"14. Item discrimination index 0.3-dən aşağı olduqda nə etməliyik?"
+"15. Test uzunluğunun reliability-ə təsirini izah edin"
+
+# Praktik tətbiqlər
+"16. 50 iştirakçılı pilot test datasını analiz et və hesabat hazırla"
+"17. Əgər testin Cronbach Alpha-sı 0.65-dirsə, necə yaxşılaşdırmaq olar?"
+"18. Distractor analizi apararaq zəif sualları müəyyənləşdir"
+"19. Test normaları necə yaradılır? Z-score və T-score arasındakı fərq"
+"20. 5 ballıq Likert şkalası üçün test dizaynı hazırla"
+```
+
+**Sualların kopyası:**
+
+1. Classical Test Theory (CTT) nədir və hansı komponentlərdən ibarətdir?
+2. Test validliyi və etibarlılığı arasındakı fərq nədir?
+3. Cronbach Alpha əmsalı nəyi ölçür və necə interpretasiya olunur?
+4. Test-retest reliability nədir və necə hesablanır?
+5. Parallel forms reliability metodunu izah edin
+6. 30 suallıq riyaziyyat testi üçün blueprint tərtib et
+7. Test spesifikasiya cədvəli nədir və necə hazırlanır?
+8. Çətinlik və diferensiyasiya indekslərini izah et
+9. Distractorların effektivliyini necə qiymətləndirmək olar?
+10. Multiple choice suallarında cavab variantlarının optimal sayı neçədir?
+11. KR-20 və KR-21 formullarını izah edin və onlar arasındakı fərqi göstərin
+12. Split-half reliability metodunu və Spearman-Brown düzəlişini izah et
+13. Ferguson deltası nədir və necə hesablanır?
+14. Item discrimination index 0.3-dən aşağı olduqda nə etməliyik?
+15. Test uzunluğunun reliability-ə təsirini izah edin
+16. 50 iştirakçılı pilot test datasını analiz et və hesabat hazırla
+17. Əgər testin Cronbach Alpha-sı 0.65-dirsə, necə yaxşılaşdırmaq olar?
+18. Distractor analizi apararaq zəif sualları müəyyənləşdir
+19. Test normaları necə yaradılır? Z-score və T-score arasındakı fərq
+20. 5 ballıq Likert şkalası üçün test dizaynı hazırla
+
+---
+
+# 2️⃣ IRT AGENT
+
+**Funksionallıq:** Item Response Theory, Rasch model, CAT, IRT parametrləri
+
+## Test Sualları:
+
+```{r irt-questions}
+# IRT AGENT - 20 TEST SUALI
+
+# IRT əsasları
+"1. Item Response Theory-nin Classical Test Theory-dən üstünlükləri nələrdir?"
+"2. 1PL, 2PL və 3PL modellərini müqayisə edin"
+"3. Rasch modelinin xüsusi xüsusiyyətləri nələrdir?"
+"4. Item Characteristic Curve (ICC) nədir və necə interpretasiya olunur?"
+"5. Test Information Function (TIF) nəyi göstərir?"
+
+# Parametrlər
+"6. Item difficulty (b) parametrini izah edin və tipik dəyər intervalı"
+"7. Item discrimination (a) parametrinin təsirini göstər"
+"8. Guessing parametri (c) nə zaman istifadə olunur?"
+"9. Theta (θ) parametrini necə hesablamaq olar?"
+"10. Maximum Likelihood Estimation (MLE) metodunu izah et"
+
+# Praktik tətbiqlər
+"11. 30 suallı test üçün IRT analizi apar və parametrləri hesabla"
+"12. Item fit statistikalarını (infit, outfit) necə interpretasiya etmək olar?"
+"13. Wright Map nədir və necə istifadə olunur?"
+"14. Differential Item Functioning (DIF) nədir və necə aşkar edilir?"
+"15. IRT-əsaslı test ekvivalentliyi necə həyata keçirilir?"
+
+# Qabaqcıl mövzular
+"16. Computer Adaptive Testing (CAT) alqoritmini izah et"
+"17. Item bank kalibrasyonu necə aparılır?"
+"18. Multidimensional IRT modellərini izah edin"
+"19. IRT-də missing data problemi necə həll olunur?"
+"20. Rasch model üçün sample size tələbləri nələrdir?"
+```
+
+**Sualların kopyası:**
+
+1. Item Response Theory-nin Classical Test Theory-dən üstünlükləri nələrdir?
+2. 1PL, 2PL və 3PL modellərini müqayisə edin
+3. Rasch modelinin xüsusi xüsusiyyətləri nələrdir?
+4. Item Characteristic Curve (ICC) nədir və necə interpretasiya olunur?
+5. Test Information Function (TIF) nəyi göstərir?
+6. Item difficulty (b) parametrini izah edin və tipik dəyər intervalı
+7. Item discrimination (a) parametrinin təsirini göstər
+8. Guessing parametri (c) nə zaman istifadə olunur?
+9. Theta (θ) parametrini necə hesablamaq olar?
+10. Maximum Likelihood Estimation (MLE) metodunu izah et
+11. 30 suallı test üçün IRT analizi apar və parametrləri hesabla
+12. Item fit statistikalarını (infit, outfit) necə interpretasiya etmək olar?
+13. Wright Map nədir və necə istifadə olunur?
+14. Differential Item Functioning (DIF) nədir və necə aşkar edilir?
+15. IRT-əsaslı test ekvivalentliyi necə həyata keçirilir?
+16. Computer Adaptive Testing (CAT) alqoritmini izah et
+17. Item bank kalibrasyonu necə aparılır?
+18. Multidimensional IRT modellərini izah edin
+19. IRT-də missing data problemi necə həll olunur?
+20. Rasch model üçün sample size tələbləri nələrdir?
+
+---
+
+# 3️⃣ STATS AGENT
+
+**Funksionallıq:** Statistik analiz, R kodları, data analizi, vizualizasiya
+
+## Test Sualları:
+
+```{r stats-questions}
+# STATS AGENT - 20 TEST SUALI
+
+# Təsviri statistika
+"1. Mean, median və mode arasındakı fərqləri izah et və hansı hallarda hansını istifadə etmək lazımdır?"
+"2. Standard deviation və variance arasındakı əlaqəni göstər"
+"3. Skewness və kurtosis nədir? Normal paylanmadan kənara çıxmanı necə göstərir?"
+"4. Quartile, percentile və z-score konsepsiyalarını izah et"
+"5. Box plot necə interpretasiya olunur və outlier-ləri necə aşkar edir?"
+
+# İnferensial statistika
+"6. t-test və ANOVA arasındakı fərq nədir? Hər birinin istifadə şərtləri"
+"7. Parametric və non-parametric testlər arasındakı fərq"
+"8. Chi-square test nə üçün istifadə olunur və necə hesablanır?"
+"9. Correlation və causation arasındakı fərqi izah et"
+"10. P-value nədir və 0.05 threshold-un mənası"
+
+# Reqressiya və modelləşdirmə
+"11. Linear reqressiyanın əsas fərziyyələrini sadalayın"
+"12. Multiple reqressiyada multicollinearity problemi nədir?"
+"13. Logistic reqressiya nə zaman istifadə olunur?"
+"14. R-squared və adjusted R-squared arasındakı fərq"
+"15. Residual analizi nədir və nə üçün vacibdir?"
+
+# R praktikası
+"16. 100 müşahidəli dataset yaradıb, təsviri statistika hesabla və vizualizasiya et"
+"17. İki qrup arasında fərq varmı yoxlamaq üçün uyğun test seçib tətbiq et"
+"18. ggplot2 ilə professional scatter plot yaradın (trend line, confidence interval)"
+"19. dplyr ilə məlumatları qruplandırıb aqreqasiya funksiyaları tətbiq et"
+"20. Anova test nəticələrini hesabat formatında təqdim et (tables və plots)"
+```
+
+**Sualların kopyası:**
+
+1. Mean, median və mode arasındakı fərqləri izah et və hansı hallarda hansını istifadə etmək lazımdır?
+2. Standard deviation və variance arasındakı əlaqəni göstər
+3. Skewness və kurtosis nədir? Normal paylanmadan kənara çıxmanı necə göstərir?
+4. Quartile, percentile və z-score konsepsiyalarını izah et
+5. Box plot necə interpretasiya olunur və outlier-ləri necə aşkar edir?
+6. t-test və ANOVA arasındakı fərq nədir? Hər birinin istifadə şərtləri
+7. Parametric və non-parametric testlər arasındakı fərq
+8. Chi-square test nə üçün istifadə olunur və necə hesablanır?
+9. Correlation və causation arasındakı fərqi izah et
+10. P-value nədir və 0.05 threshold-un mənası
+11. Linear reqressiyanın əsas fərziyyələrini sadalayın
+12. Multiple reqressiyada multicollinearity problemi nədir?
+13. Logistic reqressiya nə zaman istifadə olunur?
+14. R-squared və adjusted R-squared arasındakı fərq
+15. Residual analizi nədir və nə üçün vacibdir?
+16. 100 müşahidəli dataset yaradıb, təsviri statistika hesabla və vizualizasiya et
+17. İki qrup arasında fərq varmı yoxlamaq üçün uyğun test seçib tətbiq et
+18. ggplot2 ilə professional scatter plot yaradın (trend line, confidence interval)
+19. dplyr ilə məlumatları qruplandırıb aqreqasiya funksiyaları tətbiq et
+20. Anova test nəticələrini hesabat formatında təqdim et (tables və plots)
+
+---
+
+# 4️⃣ RESEARCH AGENT
+
+**Funksionallıq:** Tədqiqat dizaynı, ədəbiyyat icmalı, metodologiya, məqalə yazımı
+
+## Test Sualları:
+
+```{r research-questions}
+# RESEARCH AGENT - 20 TEST SUALI
+
+# Tədqiqat dizaynı
+"1. Quantitative və qualitative research arasındakı əsas fərqlər nələrdir?"
+"2. Experimental, quasi-experimental və correlational research dizaynlarını müqayisə et"
+"3. Sample size hesablamaq üçün hansı faktorlar nəzərə alınır?"
+"4. Random sampling və stratified sampling arasındakı fərq"
+"5. Internal və external validity konsepsiyalarını izah et"
+
+# Ədəbiyyat icmalı
+"6. Systematic literature review necə aparılır? Addımları say"
+"7. PRISMA qaydasına uyğun literature review aparın"
+"8. Citation management üçün hansı strategiyalar var?"
+"9. Peer-review prosesini izah edin"
+"10. Literature gap necə müəyyən edilir?"
+
+# Metodologiya
+"11. Mixed methods research nədir və nə zaman istifadə olunur?"
+"12. Action research və case study fərqlərini izah et"
+"13. Data collection metodlarını (survey, interview, observation) müqayisə et"
+"14. Validity və reliability-ni necə təmin etmək olar?"
+"15. Ethical considerations in educational research nələrdir?"
+
+# Məqalə və hesabat
+"16. APA 7th edition formatına uyğun məqalə strukturu yaz"
+"17. Abstract necə yazılır? Əsas komponentləri say"
+"18. Discussion section-da nələr olmalıdır?"
+"19. Limitation section necə professional yazılır?"
+"20. Təhsil sahəsində yeni tədqiqat mövzusu təklif et və konseptual framework hazırla"
+```
+
+**Sualların kopyası:**
+
+1. Quantitative və qualitative research arasındakı əsas fərqlər nələrdir?
+2. Experimental, quasi-experimental və correlational research dizaynlarını müqayisə et
+3. Sample size hesablamaq üçün hansı faktorlar nəzərə alınır?
+4. Random sampling və stratified sampling arasındakı fərq
+5. Internal və external validity konsepsiyalarını izah et
+6. Systematic literature review necə aparılır? Addımları say
+7. PRISMA qaydasına uyğun literature review aparın
+8. Citation management üçün hansı strategiyalar var?
+9. Peer-review prosesini izah edin
+10. Literature gap necə müəyyən edilir?
+11. Mixed methods research nədir və nə zaman istifadə olunur?
+12. Action research və case study fərqlərini izah et
+13. Data collection metodlarını (survey, interview, observation) müqayisə et
+14. Validity və reliability-ni necə təmin etmək olar?
+15. Ethical considerations in educational research nələrdir?
+16. APA 7th edition formatına uyğun məqalə strukturu yaz
+17. Abstract necə yazılır? Əsas komponentləri say
+18. Discussion section-da nələr olmalıdır?
+19. Limitation section necə professional yazılır?
+20. Təhsil sahəsində yeni tədqiqat mövzusu təklif et və konseptual framework hazırla
+
+---
+
+# 5️⃣ R CODE AGENT
+
+**Funksionallıq:** R proqramlaşdırma, kod yazma, debugging, optimization
+
+## Test Sualları:
+
+```{r rcode-questions}
+# R CODE AGENT - 20 TEST SUALI
+
+# Əsas proqramlaşdırma
+"1. R-da vector, list, data frame və matrix arasındakı fərqləri izah et"
+"2. apply() ailə funksiyalarını (apply, lapply, sapply, tapply) izah et və misallar ver"
+"3. for loop vs vectorization: performans fərqini göstər"
+"4. Function yazarkən default arguments necə təyin olunur?"
+"5. R-da environment və scope konsepsiyalarını izah et"
+
+# Data manipulation
+"6. dplyr-in 5 əsas funksiyasını (filter, select, mutate, group_by, summarize) istifadə edərək data pipeline yaz"
+"7. tidyr ilə wide və long format arasında transformasiya apar"
+"8. stringr paketi ilə text manipulation nümunələri ver"
+"9. lubridate ilə tarix məlumatlarını işləmə strategiyaları"
+"10. purrr paketi ilə functional programming nümunələri"
+
+# Vizualizasiya
+"11. ggplot2-nin qrammatikasını (aesthetics, geoms, scales) izah et"
+"12. Faceting (facet_wrap, facet_grid) nədir və necə istifadə olunur?"
+"13. plotly ilə interaktiv qrafik yarat"
+"14. cowplot və patchwork ilə multiple plots birləşdir"
+"15. Professional publication-ready plot necə hazırlanır?"
+
+# Qabaqcıl mövzular
+"16. Shiny app yaradarkən reactive programming prinsipləri"
+"17. R paketi yaratmaq üçün əsas struktur və sənədləşdirmə"
+"18. Unit testing (testthat) necə həyata keçirilir?"
+"19. Parallel processing (parallel, foreach) ilə kod sürətləndirmə"
+"20. SQL database ilə R-ı inteqrasiya et (DBI, dbplyr)"
+```
+
+**Sualların kopyası:**
+
+1. R-da vector, list, data frame və matrix arasındakı fərqləri izah et
+2. apply() ailə funksiyalarını (apply, lapply, sapply, tapply) izah et və misallar ver
+3. for loop vs vectorization: performans fərqini göstər
+4. Function yazarkən default arguments necə təyin olunur?
+5. R-da environment və scope konsepsiyalarını izah et
+6. dplyr-in 5 əsas funksiyasını (filter, select, mutate, group_by, summarize) istifadə edərək data pipeline yaz
+7. tidyr ilə wide və long format arasında transformasiya apar
+8. stringr paketi ilə text manipulation nümunələri ver
+9. lubridate ilə tarix məlumatlarını işləmə strategiyaları
+10. purrr paketi ilə functional programming nümunələri
+11. ggplot2-nin qrammatikasını (aesthetics, geoms, scales) izah et
+12. Faceting (facet_wrap, facet_grid) nədir və necə istifadə olunur?
+13. plotly ilə interaktiv qrafik yarat
+14. cowplot və patchwork ilə multiple plots birləşdir
+15. Professional publication-ready plot necə hazırlanır?
+16. Shiny app yaradarkən reactive programming prinsipləri
+17. R paketi yaratmaq üçün əsas struktur və sənədləşdirmə
+18. Unit testing (testthat) necə həyata keçirilir?
+19. Parallel processing (parallel, foreach) ilə kod sürətləndirmə
+20. SQL database ilə R-ı inteqrasiya et (DBI, dbplyr)
+
+---
+
+# 6️⃣ SIMPLE AGENT
+
+**Funksionallıq:** Ümumi suallar, sadə izahlar, gündəlik köməklik
+
+## Test Sualları:
+
+```{r simple-questions}
+# SIMPLE AGENT - 20 TEST SUALI
+
+# Ümumi bilgilər
+"1. Psixometriya nədir və nə ilə məşğul olur?"
+"2. Test validliyi dedikdə nə başa düşürsən?"
+"3. IRT nədir? Sadə dillə izah et"
+"4. Computer Adaptive Testing necə işləyir?"
+"5. Cronbach Alpha nə üçün lazımdır?"
+
+# Təhsil sistemləri
+"6. Formative və summative assessment arasındakı fərq nədir?"
+"7. Bloom taksonomiyasının səviyyələrini say"
+"8. Rubric nədir və necə hazırlanır?"
+"9. Portfolio assessment nədir?"
+"10. Standardized test nədir və hansı məqsədlə istifadə olunur?"
+
+# R və statistika (sadə)
+"11. R proqramında dataset necə yüklənir?"
+"12. Histogram nə göstərir?"
+"13. Correlation nə deməkdir? Sadə izah"
+"14. P-value nədir? 5 yaşlı uşağa necə izah edərsən?"
+"15. Outlier nədir və niyə önəmlidir?"
+
+# Praktik köməklik
+"16. Test keçirəndə qeyri-etik davranışlar hansılardır?"
+"17. Online test platformalarının üstünlükləri və çatışmazlıqları"
+"18. Test təhlükəsizliyini necə təmin etmək olar?"
+"19. Special needs students üçün test akkomodasiyaları nələrdir?"
+"20. Test anxiety-ni azaltmaq üçün strategiyalar təklif et"
+```
+
+**Sualların kopyası:**
+
+1. Psixometriya nədir və nə ilə məşğul olur?
+2. Test validliyi dedikdə nə başa düşürsən?
+3. IRT nədir? Sadə dillə izah et
+4. Computer Adaptive Testing necə işləyir?
+5. Cronbach Alpha nə üçün lazımdır?
+6. Formative və summative assessment arasındakı fərq nədir?
+7. Bloom taksonomiyasının səviyyələrini say
+8. Rubric nədir və necə hazırlanır?
+9. Portfolio assessment nədir?
+10. Standardized test nədir və hansı məqsədlə istifadə olunur?
+11. R proqramında dataset necə yüklənir?
+12. Histogram nə göstərir?
+13. Correlation nə deməkdir? Sadə izah
+14. P-value nədir? 5 yaşlı uşağa necə izah edərsən?
+15. Outlier nədir və niyə önəmlidir?
+16. Test keçirəndə qeyri-etik davranışlar hansılardır?
+17. Online test platformalarının üstünlükləri və çatışmazlıqları
+18. Test təhlükəsizliyini necə təmin etmək olar?
+19. Special needs students üçün test akkomodasiyaları nələrdir?
+20. Test anxiety-ni azaltmaq üçün strategiyalar təklif et
+
+---
+
+# 📊 Test Strategiyası
+
+## Agent Seçimi
+
+Sistem avtomatik olaraq sualı analiz edib uyğun agenti seçir:
+
+- **testology_agent**: test, psixometriya, reliability, validity
+- **irt_agent**: IRT, rasch, CAT, theta, difficulty
+- **stats_agent**: statistika, analiz, correlation, regression
+- **research_agent**: tədqiqat, methodology, literature, məqalə
+- **r_code_agent**: R kod, proqramlaşdırma, dplyr, ggplot2
+- **simple_agent**: sadə suallar, ümumi izahlar
+
+## Test Prosesi
+
+1. Hər agentdən 5-10 sual seçin
+2. TAB 15: AI Agents-də test edin
+3. Cavabları qiymətləndirin:
+   - ✅ Düzgün agent seçildi
+   - ✅ Cavab ətraflıdır
+   - ✅ Texniki dəqiqlik
+   - ✅ Praktik nümunələr var
+   - ✅ Formatlaşdırma professional
+
+## Qiymətləndirmə Kriteriyaları
+
+| Kriteria | Çəki | Qeyd |
+|----------|------|------|
+| Agent routing düzgünlüyü | 20% | Düzgün agent seçilməlidir |
+| Cavabın dəqiqliyi | 30% | Texniki səhvlər olmamalıdır |
+| Ətraflılıq | 20% | Kifayət qədər izahat |
+| Praktik nümunələr | 15% | Code/misallar olmalıdır |
+| Formatlaşdırma | 15% | Professional görünüş |
+
+---
+
+# 💡 İstifadə Qaydaları
+
+## RMarkdown-dan HTML yaratmaq:
+
+```r
+# RStudio-da aç və Knit et
+rmarkdown::render("AI_Agents_Test_Questions.Rmd")
+```
+
+## Sualları test etmək:
+
+1. EDU-INSIGHT AI v5.0-ı aç
+2. TAB 15: AI Agents-ə keç
+3. Agent seç və sual yapışdır
+4. Cavabı qiymətləndir
+
+## Toplu test:
+
+```r
+# Bütün sualları fayla yaz və test et
+questions <- c(
+  "Test validliyi nədir?",
+  "IRT parametrlərini hesabla",
+  "R-da t-test necə aparılır?",
+  # ... digər suallar
+)
+
+results <- lapply(questions, function(q) {
+  # Test agent response
+})
+```
+
+---
+
+# 📝 Qeydlər
+
+- Hər agent üçün 20 sual = **120 sual cəmi**
+- Suallar müxtəlif çətinlik səviyyələrindədir
+- Praktik və nəzəri bilikləri əhatə edir
+- Kopyalamaq üçün rahat formatda
+- RMarkdown HTML çıxışı ilə professional görünüş
+
+**Müəllif:** Tariyel Talibov  
+**Tarix:** `r Sys.Date()`  
+**Versiya:** 1.0  
+**Layihə:** EDU-INSIGHT AI v5.0
+
+---
+
+*Bu sənəd AI agent sisteminin keyfiyyət testləri üçün nəzərdə tutulmuşdur.*

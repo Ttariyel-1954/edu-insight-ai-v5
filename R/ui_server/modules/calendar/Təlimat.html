@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Təqvim - Praktik Terminal Təlimatı</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.35);
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        .lesson h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .lesson h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 20px;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+        .explain {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .explain strong {
+            color: #856404;
+        }
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+        .command {
+            color: #e06c75;
+        }
+        .string {
+            color: #98c379;
+        }
+        .keyword {
+            color: #c678dd;
+        }
+        .number {
+            color: #d19a66;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📅 Təqvim Modulu</h1>
+    <p>Terminal ilə Praktik İdarəetmə Təlimatı</p>
+</div>
+
+<div class="lesson">
+    <h2>📊 Hazırlıq - Database Strukturu</h2>
+    
+    <h3>1. Database Yoxla</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai
+sqlite3 data/databases/edu_insight.db << 'EOF'
+.tables
+SELECT COUNT(*) || ' tədbir' FROM calendar_events;
+SELECT COUNT(*) || ' tapşırıq' FROM tasks;
+EOF
+    </div>
+    
+    <div class="explain">
+        <strong>📝 İzah:</strong><br>
+        • <code>cd ~/Desktop/edu-insight-ai</code> - Proyekt qovluğuna keç<br>
+        • <code>sqlite3 data/databases/edu_insight.db</code> - Database aç<br>
+        • <code>.tables</code> - Bütün table-ları göstər<br>
+        • <code>COUNT(*)</code> - Neçə sətir var say
+    </div>
+
+    <h3>2. Database Strukturu</h3>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Table</th>
+                <th>Sahələr</th>
+                <th>Məqsəd</th>
+            </tr>
+            <tr>
+                <td><strong>calendar_events</strong></td>
+                <td>id, title, start_time, end_time, location, description</td>
+                <td>Tədbirlər saxlanır</td>
+            </tr>
+            <tr>
+                <td><strong>tasks</strong></td>
+                <td>id, title, priority, due_date, status, recurring</td>
+                <td>Tapşırıqlar saxlanır</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>📅 DƏRS 1: Tədbir Yarat</h2>
+    
+    <h3>Nümunə 1: Sabahkı İclas</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO calendar_events (title, start_time, end_time, description, location)
+VALUES (
+  '📋 Müəllimlər Şurası',
+  datetime('now', '+1 day', '10:00'),
+  datetime('now', '+1 day', '12:00'),
+  'Aylıq müəllimlər şurası iclası',
+  'ARTI - Konfrans Zalı'
+);
+
+SELECT 
+  id,
+  title,
+  datetime(start_time, 'localtime') as tarix
+FROM calendar_events
+ORDER BY id DESC
+LIMIT 1;
+EOF
+    </div>
+    
+    <div class="explain">
+        <strong>📝 Tarix Formatları:</strong><br>
+        • <code>datetime('now', '+1 day', '10:00')</code> = Sabah saat 10:00<br>
+        • <code>datetime('now', '+2 days', '14:00')</code> = 2 gün sonra saat 14:00<br>
+        • <code>datetime('now', '+1 week', '09:00')</code> = 1 həftə sonra saat 09:00<br>
+        • <code>datetime('now', '+1 month', '16:00')</code> = 1 ay sonra saat 16:00
+    </div>
+
+    <h3>Nümunə 2: Konkret Tarixlə</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO calendar_events (title, start_time, end_time, description, location)
+VALUES (
+  '🎓 IRT Təlimi',
+  '2024-12-20 14:00:00',
+  '2024-12-20 17:00:00',
+  'Item Response Theory praktiki təlim',
+  'ARTI - 305 Otaq'
+);
+EOF
+    </div>
+
+    <div class="tip">
+        <strong>💡 Tövsiyə:</strong> App-da <strong>"🔄 Yenilə"</strong> düyməsinə basın ki, yeni tədbir görünsün!
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🔄 DƏRS 2: Tədbiri Yenilə</h2>
+    
+    <h3>Addım 1: ID-ni Tap</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  id,
+  title,
+  datetime(start_time, 'localtime') as tarix
+FROM calendar_events
+ORDER BY id DESC
+LIMIT 5;
+EOF
+    </div>
+
+    <h3>Addım 2: Tədbirı Yenilə</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+UPDATE calendar_events
+SET 
+  title = '📋 Müəllimlər Şurası - TƏXİRƏ SALINDI',
+  start_time = datetime('now', '+3 days', '10:00'),
+  end_time = datetime('now', '+3 days', '12:00'),
+  description = 'Təxirə salındı - yeni tarix'
+WHERE id = 11;
+
+SELECT title, datetime(start_time, 'localtime') as yeni_tarix
+FROM calendar_events
+WHERE id = 11;
+EOF
+    </div>
+
+    <div class="explain">
+        <strong>📝 İzah:</strong><br>
+        • <code>UPDATE calendar_events SET ...</code> - Tədbirı yenilə<br>
+        • <code>WHERE id = 11</code> - Yalnız ID=11 olan tədbiri<br>
+        • Birdən çox sahəni eyni anda yeniləyə bilərsiniz
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🗑️ DƏRS 3: Tədbiri Sil</h2>
+    
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+-- Əvvəl yoxla
+SELECT id, title FROM calendar_events WHERE id = 11;
+
+-- Sil
+DELETE FROM calendar_events WHERE id = 11;
+
+-- Təsdiq et
+SELECT COUNT(*) || ' tədbir qalıb' FROM calendar_events;
+EOF
+    </div>
+
+    <div class="explain">
+        <strong>⚠️ Diqqət:</strong> DELETE əmri geri qaytarıla bilməz! Əvvəlcə yoxlayın.
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>✅ DƏRS 4: Tapşırıq Yarat</h2>
+    
+    <h3>Priority Səviyyələri</h3>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Priority</th>
+                <th>Təsvir</th>
+                <th>Nə vaxt</th>
+            </tr>
+            <tr>
+                <td><strong>high</strong></td>
+                <td>🔴 Yüksək prioritet</td>
+                <td>Dərhal edilməli</td>
+            </tr>
+            <tr>
+                <td><strong>medium</strong></td>
+                <td>🟡 Orta prioritet</td>
+                <td>Bu həftə edilməli</td>
+            </tr>
+            <tr>
+                <td><strong>low</strong></td>
+                <td>🟢 Aşağı prioritet</td>
+                <td>Vaxt olanda</td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>Nümunə 1: Yüksək Prioritet</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO tasks (title, priority, due_date, status, description, recurring)
+VALUES (
+  '🎯 MST Sistemini Aktivləşdir',
+  'high',
+  date('now', '+2 days'),
+  'pending',
+  'Multi-Stage Testing 22 məktəb üçün',
+  0
+);
+
+SELECT id, title, priority, due_date 
+FROM tasks 
+ORDER BY id DESC 
+LIMIT 1;
+EOF
+    </div>
+
+    <h3>Nümunə 2: Təkrarlanan Tapşırıq</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO tasks (title, priority, due_date, status, description, recurring)
+VALUES (
+  '📊 Həftəlik Statistika Yoxla',
+  'medium',
+  date('now', '+1 day'),
+  'pending',
+  'Bütün məktəblərin həftəlik hesabatı',
+  1
+);
+EOF
+    </div>
+
+    <div class="explain">
+        <strong>📝 Recurring Parametri:</strong><br>
+        • <code>recurring = 0</code> - Birdəfəlik tapşırıq<br>
+        • <code>recurring = 1</code> - Təkrarlanan tapşırıq (hər həftə)
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>✔️ DƏRS 5: Tapşırığı Tamamla</h2>
+    
+    <h3>Addım 1: Pending Tapşırıqları Göstər</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  id,
+  title,
+  priority,
+  due_date,
+  status
+FROM tasks
+WHERE status = 'pending'
+ORDER BY 
+  CASE priority 
+    WHEN 'high' THEN 1 
+    WHEN 'medium' THEN 2 
+    ELSE 3 
+  END,
+  due_date;
+EOF
+    </div>
+
+    <h3>Addım 2: Tapşırığı Tamamla</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+UPDATE tasks
+SET 
+  status = 'completed',
+  completed_at = datetime('now')
+WHERE id = 5;
+
+SELECT 
+  title,
+  status,
+  datetime(completed_at, 'localtime') as tamamlanma_vaxti
+FROM tasks
+WHERE id = 5;
+EOF
+    </div>
+
+    <div class="success">
+        <strong>✅ Uğur!</strong> Tapşırıq tamamlandı. App-da statistikada dəyişiklik görəcəksiniz.
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>📊 DƏRS 6: Statistika və Sorğular</h2>
+    
+    <h3>Bu Günün Tapşırıqları</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  title,
+  priority,
+  CASE recurring WHEN 1 THEN '🔁' ELSE '⭕' END as tip
+FROM tasks
+WHERE date(due_date) = date('now')
+  AND status = 'pending'
+ORDER BY 
+  CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END;
+EOF
+    </div>
+
+    <h3>Bu Həftənin Tədbirləri</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  CASE strftime('%w', start_time)
+    WHEN '0' THEN 'Bazar'
+    WHEN '1' THEN 'Bazar ertəsi'
+    WHEN '2' THEN 'Çərşənbə axşamı'
+    WHEN '3' THEN 'Çərşənbə'
+    WHEN '4' THEN 'Cümə axşamı'
+    WHEN '5' THEN 'Cümə'
+    WHEN '6' THEN 'Şənbə'
+  END as gun,
+  strftime('%H:%M', start_time) as saat,
+  title,
+  location
+FROM calendar_events
+WHERE date(start_time) BETWEEN date('now', 'weekday 0', '-6 days') 
+  AND date('now', 'weekday 0')
+ORDER BY start_time;
+EOF
+    </div>
+
+    <h3>Gecikmiş Tapşırıqlar</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  id,
+  title,
+  priority,
+  due_date,
+  julianday('now') - julianday(due_date) as gec_gun
+FROM tasks
+WHERE date(due_date) < date('now')
+  AND status = 'pending'
+ORDER BY due_date;
+EOF
+    </div>
+
+    <h3>Tamamlanma Statistikası</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  priority,
+  COUNT(*) as umumi,
+  SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) as tamamlanmish,
+  ROUND(SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 1) || '%' as faiz
+FROM tasks
+GROUP BY priority
+ORDER BY 
+  CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END;
+EOF
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🎯 DƏRS 7: Təmizləmə və Baxım</h2>
+    
+    <h3>Köhnə Tamamlanmış Tapşırıqları Sil</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+-- 30 gündən köhnə tamamlanmış tapşırıqları sil
+DELETE FROM tasks
+WHERE status = 'completed'
+  AND date(completed_at) < date('now', '-30 days');
+
+SELECT 'Təmizləndi: ' || changes() || ' tapşırıq';
+EOF
+    </div>
+
+    <h3>Keçmiş Tədbirləri Sil</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+DELETE FROM calendar_events
+WHERE date(end_time) < date('now', '-60 days');
+
+SELECT 'Təmizləndi: ' || changes() || ' tədbir';
+EOF
+    </div>
+
+    <h3>Database Backup</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai
+sqlite3 data/databases/edu_insight.db ".backup backups/edu_insight_$(date +%Y%m%d).db"
+echo "✅ Backup yaradıldı: backups/edu_insight_$(date +%Y%m%d).db"
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🚀 Tez Əlçatan Komandalar</h2>
+    
+    <h3>Sürətli Yoxlama</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai && sqlite3 data/databases/edu_insight.db "SELECT COUNT(*) || ' tədbir, ' || (SELECT COUNT(*) FROM tasks WHERE status='pending') || ' pending tapşırıq' FROM calendar_events;"
+    </div>
+
+    <h3>Bu Günün Planı</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai && sqlite3 data/databases/edu_insight.db "SELECT '📅 ' || strftime('%H:%M', start_time) || ' - ' || title FROM calendar_events WHERE date(start_time) = date('now') UNION ALL SELECT '✅ ' || title FROM tasks WHERE date(due_date) = date('now') AND status='pending';"
+    </div>
+</div>
+
+<div class="lesson" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <h2 style="color: white; border-bottom-color: white;">🎓 Xülasə</h2>
+    
+    <h3 style="color: white;">Öyrəndiklər:</h3>
+    <ul style="font-size: 1.1em;">
+        <li>✅ Tədbir yaratmaq, yeniləmək, silmək</li>
+        <li>✅ Tapşırıq yaratmaq və tamamlamaq</li>
+        <li>✅ Təkrarlanan tapşırıqlar</li>
+        <li>✅ Statistika və hesabatlar</li>
+        <li>✅ Həftəlik planlama</li>
+        <li>✅ Database təmizləmə</li>
+        <li>✅ Backup yaratma</li>
+    </ul>
+
+    <div style="text-align: center; margin-top: 30px; opacity: 0.9;">
+        <p style="font-size: 1.2em;">📅 Uğurlu Planlaşdırmalar!</p>
+        <p>EDU-INSIGHT AI v5.0 | © 2025 Tariyel Talibov</p>
+    </div>
+</div>
+
+<script>
+function copyCode(button) {
+    const codeBlock = button.parentElement;
+    const code = codeBlock.textContent.replace('Köçür', '').trim();
+    
+    navigator.clipboard.writeText(code).then(() => {
+        button.textContent = '✅ Köçürüldü!';
+        button.style.background = '#28a745';
+        
+        setTimeout(() => {
+            button.textContent = 'Köçür';
+            button.style.background = '#667eea';
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>

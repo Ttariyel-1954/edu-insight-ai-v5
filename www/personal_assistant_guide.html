@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal AI Assistant - Tam Təlimat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #f093fb, #f5576c, #667eea);
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+        
+        .hero .tagline {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .hero .description {
+            font-size: 1.1em;
+            color: #888;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        
+        .capabilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .capability-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .capability-card:hover {
+            transform: translateY(-10px);
+            border-color: #f5576c;
+            box-shadow: 0 15px 40px rgba(245,87,108,0.3);
+        }
+        
+        .capability-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .capability-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .capability-desc {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .nav-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: white;
+            padding: 18px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            font-weight: 600;
+            font-size: 1.05em;
+            border: 3px solid transparent;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border-color: white;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #f093fb, #f5576c);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f5f5f5;
+        }
+        
+        .feature-icon {
+            font-size: 4em;
+            margin-right: 25px;
+        }
+        
+        .feature-title h2 {
+            font-size: 2.5em;
+            color: #f5576c;
+            margin-bottom: 8px;
+        }
+        
+        .feature-subtitle {
+            color: #888;
+            font-size: 1.1em;
+        }
+        
+        .feature-path {
+            background: #f8f9fa;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: 'Monaco', monospace;
+            color: #666;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        .function-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .function-box {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #f5576c;
+            transition: all 0.3s;
+        }
+        
+        .function-box:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .function-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 10px;
+            font-family: 'Monaco', monospace;
+        }
+        
+        .function-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .function-params {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 30px;
+            border-radius: 15px;
+            overflow-x: auto;
+            margin: 25px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            position: relative;
+            font-size: 0.95em;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .code-title {
+            color: #888;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .code-lang {
+            background: #f5576c;
+            padding: 4px 12px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            color: white;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(245,87,108,0.4);
+        }
+        
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .info-box {
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid;
+        }
+        
+        .info-box.info {
+            background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+            border-left-color: #3b82f6;
+        }
+        
+        .info-box.success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-left-color: #10b981;
+        }
+        
+        .info-box.warning {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left-color: #f59e0b;
+        }
+        
+        .info-box h4 {
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+        
+        .example-showcase {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        
+        .example-showcase h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .example-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .example-tab {
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+        
+        .example-tab:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .example-tab.active {
+            background: white;
+            color: #667eea;
+        }
+        
+        .example-content {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .example-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .use-case {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .use-case-title {
+            font-size: 1.5em;
+            color: #f5576c;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .workflow-diagram {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        
+        .workflow-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .workflow-step {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+        }
+        
+        .workflow-step-circle {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(245,87,108,0.3);
+        }
+        
+        .workflow-step-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .workflow-step-desc {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .workflow-arrow {
+            font-size: 2.5em;
+            color: #f5576c;
+            opacity: 0.4;
+        }
+        
+        .command-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .command-list li {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 12px 0;
+            border-radius: 12px;
+            border-left: 5px solid #f5576c;
+            transition: all 0.3s;
+        }
+        
+        .command-list li:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .command-list code {
+            background: #e0e0e0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Monaco', monospace;
+            color: #f5576c;
+            font-weight: 600;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero { padding: 40px 20px; }
+            .hero h1 { font-size: 2.5em; }
+            .feature-header { flex-direction: column; text-align: center; }
+            .workflow-steps { flex-direction: column; }
+            .workflow-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>🤖 Personal AI Assistant</h1>
+        <p class="tagline">Sizin Şəxsi Süni İntellekt Köməkçiniz</p>
+        <p class="description">
+            Gündəlik işlərinizi avtomatlaşdırın: iş planı, email, təqvim, iclas, tədqiqat və daha çox!
+            Bir komanda ilə tam avtomatik idarəetmə.
+        </p>
+        
+        <div class="capabilities">
+            <div class="capability-card">
+                <div class="capability-icon">📅</div>
+                <div class="capability-title">Gündəlik Plan</div>
+                <div class="capability-desc">Tapşırıqları prioritetləşdirir və optimal iş planı yaradır</div>
+            </div>
+            <div class="capability-card">
+                <div class="capability-icon">📧</div>
+                <div class="capability-title">Email İdarəsi</div>
+                <div class="capability-desc">Emailləri xülasələyir və avtomatik cavab yazır</div>
+            </div>
+            <div class="capability-card">
+                <div class="capability-icon">📆</div>
+                <div class="capability-title">Təqvim</div>
+                <div class="capability-desc">Tədbirləri avtomatik təqvimə əlavə edir</div>
+            </div>
+            <div class="capability-card">
+                <div class="capability-icon">📋</div>
+                <div class="capability-title">İclas</div>
+                <div class="capability-desc">Gündəm və protokol yaradır</div>
+            </div>
+            <div class="capability-card">
+                <div class="capability-icon">📚</div>
+                <div class="capability-title">Tədqiqat</div>
+                <div class="capability-desc">Elmi məqalə və proposal yazır</div>
+            </div>
+            <div class="capability-card">
+                <div class="capability-icon">🧠</div>
+                <div class="capability-title">Yaddaş</div>
+                <div class="capability-desc">Keçmiş söhbətləri xatırlayır</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-section">
+        <div class="nav-btn active" onclick="showSection(0)">🏠 Başlanğıc</div>
+        <div class="nav-btn" onclick="showSection(1)">📅 Daily Planning</div>
+        <div class="nav-btn" onclick="showSection(2)">📧 Email</div>
+        <div class="nav-btn" onclick="showSection(3)">📆 Təqvim</div>
+        <div class="nav-btn" onclick="showSection(4)">📋 İclas</div>
+        <div class="nav-btn" onclick="showSection(5)">📚 Tədqiqat</div>
+        <div class="nav-btn" onclick="showSection(6)">🧠 Yaddaş</div>
+        <div class="nav-btn" onclick="showSection(7)">💡 Nümunələr</div>
+    </div>
+
+    <!-- SECTION 0: GETTING STARTED -->
+    <div class="content-section active" id="section-0">
+        <div class="feature-card">
+            <h2 style="color: #f5576c; margin-bottom: 30px; font-size: 2.5em;">🚀 Başlanğıc</h2>
+            
+            <div class="workflow-diagram">
+                <h3 style="color: #333; margin-bottom: 30px; text-align: center;">
+                    Necə İşləyir?
+                </h3>
+                
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="workflow-step-circle">1</div>
+                        <div class="workflow-step-title">Load Agent</div>
+                        <div class="workflow-step-desc">Personal Assistant yüklə</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-circle">2</div>
+                        <div class="workflow-step-title">Komanda Ver</div>
+                        <div class="workflow-step-desc">Nə istədiyini de</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-circle">3</div>
+                        <div class="workflow-step-title">AI İşləyir</div>
+                        <div class="workflow-step-desc">GPT-5.1 prosess edir</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-circle">4</div>
+                        <div class="workflow-step-title">Nəticə</div>
+                        <div class="workflow-step-desc">Hazır fayl alırsan</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box success">
+                <h4>✅ Sistem Tələbləri</h4>
+                <ul style="margin-left: 20px;">
+                    <li>✅ R 4.4.0+</li>
+                    <li>✅ RStudio (optional)</li>
+                    <li>✅ OpenAI API Key (GPT-5.1)</li>
+                    <li>✅ Anthropic API Key (Claude)</li>
+                    <li>✅ Database (SQLite)</li>
+                </ul>
+            </div>
+
+            <h3 style="margin: 30px 0 20px; color: #333;">🔧 Setup</h3>
+            
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">Terminal</span>
+                        1. Agent-i yüklə
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+cd ~/Desktop/edu-insight-ai
+
+# Load personal assistant
+Rscript -e "source('R/agents/assistants/master_personal_assistant.R')"
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">RStudio</span>
+                        2. RStudio-da
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Load assistant
+source("R/api_functions.R")
+source("R/agents/assistants/master_personal_assistant.R")
+
+# Kömək göstər
+personal_assistant("help")
+            </div>
+
+            <div class="info-box info">
+                <h4>💡 Sürətli Başlanğıc</h4>
+                <p>Hər bir funksiya üçün aşağıdakı bölmələrə baxın. 
+                Hər bölmədə ətraflı izahlar, parametrlər və praktik nümunələr var.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: DAILY PLANNING -->
+    <div class="content-section" id="section-1">
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">
+                    <h2>Daily Planning Assistant</h2>
+                    <p class="feature-subtitle">Gündəlik iş planlaşdırması və prioritetləşdirmə</p>
+                </div>
+            </div>
+
+            <div class="feature-path">
+                📁 R/agents/assistants/personal_assistant.R
+            </div>
+
+            <p style="color: #666; font-size: 1.1em; margin: 20px 0;">
+                Tapşırıqlarınızı avtomatik prioritetləşdirir, optimal vaxt cədvəli yaradır və 
+                növbəti addımları təklif edir. AI sizin iş stilinizi öyrənir və ən effektiv planı hazırlayır.
+            </p>
+
+            <div class="function-grid">
+                <div class="function-box">
+                    <div class="function-name">generate_daily_plan()</div>
+                    <div class="function-desc">
+                        Gündəlik iş planı yaradır. Tapşırıqları səhər, günorta və axşam bloklarına ayırır.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • tasks - Tapşırıqlar siyahısı<br>
+                        • date - Tarix (default: bu gün)
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">prioritize_tasks()</div>
+                    <div class="function-desc">
+                        Tapşırıqları HIGH/MEDIUM/LOW prioritetləşdirir və hər biri üçün vaxt təxmin edir.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • tasks - Tapşırıqlar vektoru
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">suggest_next_task()</div>
+                    <div class="function-desc">
+                        Hazırkı kontekstə uyğun növbəti tapşırığı təklif edir.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • context - "morning", "afternoon", "evening"
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 25px; color: #f5576c; font-size: 2em;">💻 İstifadə Nümunələri</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Gündəlik plan yaratmaq
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+source("R/agents/assistants/master_personal_assistant.R")
+
+# Bu günün iş planı
+plan <- personal_assistant("plan", date = Sys.Date())
+
+# Nəticə:
+# ✅ Daily plan created!
+# 📄 File: data/plans/daily_plan_2025-12-05.md
+#
+# ## 🌅 SƏHƏR (09:00-12:00)
+# - [HIGH] Email cavabları (45 dəq)
+# - [HIGH] İclas hazırlığı (60 dəq)
+# ...
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Tapşırıqları prioritetləşdirmək
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Tapşırıqlar
+tasks <- c(
+  "Hesabat yazmaq",
+  "Email oxumaq",
+  "Test nəticələrini yoxlamaq",
+  "İclas",
+  "Təqvim planlaşdırması"
+)
+
+# Prioritize et
+result <- personal_assistant("prioritize", tasks = tasks)
+
+# Nəticə: JSON formatında prioritized tasks
+# [
+#   {
+#     "task": "İclas",
+#     "priority": "HIGH",
+#     "estimated_time": "60 min",
+#     "best_time": "10:00-11:00"
+#   },
+#   ...
+# ]
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Növbəti tapşırıq təklifi
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Səhər
+personal_assistant("suggest", context = "morning")
+# 💡 Səhər saatları ən produktiv vaxtdır. 
+#    Ən çətin tapşırıq olan "Hesabat yazmaq"-la başlayın.
+
+# Günorta
+personal_assistant("suggest", context = "afternoon")
+# 💡 Nahardan sonra email cavabları kimi kiçik tapşırıqlarla davam edin.
+            </div>
+
+            <div class="info-box success">
+                <h4>✨ AI Nə Edir?</h4>
+                <ul style="margin-left: 20px;">
+                    <li>🎯 Tapşırıqları mühümiyyətinə görə sıralayır</li>
+                    <li>⏰ Hər tapşırıq üçün optimal vaxt təyin edir</li>
+                    <li>🔗 Dependencies (asılılıqlar) təyin edir</li>
+                    <li>📈 Productivity patterns-i nəzərə alır</li>
+                    <li>💡 Smart tövsiyələr verir</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: EMAIL -->
+    <div class="content-section" id="section-2">
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon">📧</div>
+                <div class="feature-title">
+                    <h2>Email Assistant</h2>
+                    <p class="feature-subtitle">Ağıllı email idarəetməsi və avtomatik cavablar</p>
+                </div>
+            </div>
+
+            <div class="feature-path">
+                📁 R/agents/assistants/email_assistant.R
+            </div>
+
+            <p style="color: #666; font-size: 1.1em; margin: 20px 0;">
+                Emailləri xülasələyir, prioritetləşdirir və professional cavablar yaradır. 
+                Tonunu (formal, friendly, brief) seçə bilərsiniz.
+            </p>
+
+            <div class="function-grid">
+                <div class="function-box">
+                    <div class="function-name">summarize_email()</div>
+                    <div class="function-desc">
+                        Uzun emaili qısaldaraq əsas məqsədi, göndərəni və deadline-ı çıxarır.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • email_text - Email mətni<br>
+                        • language - "az" və ya "en"
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">generate_email_reply()</div>
+                    <div class="function-desc">
+                        Professional email cavabı yaradır. Tone və key points qeyd edə bilərsiniz.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • email_text - Original email<br>
+                        • tone - "formal", "friendly", "brief"<br>
+                        • key_points - Cavabda əsas nöqtələr
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">process_inbox()</div>
+                    <div class="function-desc">
+                        Bütün inbox-u prosess edir: xülasə, prioritet və cavab təklifi.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • emails - Email siyahısı
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 25px; color: #f5576c; font-size: 2em;">💻 İstifadə Nümunələri</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Email xülasəsi
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+email_text <- "
+Hörmətli Tariyel bəy,
+
+Gələn həftə keçiriləcək təlim seminarı ilə əlaqədar sizin 
+iştirakınızı xahiş edirik. Seminar 10 Dekabr tarixində 
+saat 14:00-da ARTI-nin konfrans zalında keçiriləcək.
+
+Mövzu: Müasir Testologiya Metodları
+
+Təşəkkür edirəm,
+Vüsal Məmmədov
+"
+
+# Xülasə et
+summary <- personal_assistant("email_summary", 
+                             email_text = email_text,
+                             language = "az")
+
+# Nəticə:
+# 📌 Əsas məqsəd: Təlim seminarına dəvət
+# 👤 Göndərən: Vüsal Məmmədov
+# ⚡ Tələb olunan hərəkət: İştirak təsdiqi
+# ⏰ Deadline: 10 Dekabr, 14:00
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Cavab yazmaq
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Formal cavab
+reply <- personal_assistant("email_reply",
+                           email_text = email_text,
+                           tone = "formal")
+
+# Nəticə:
+# Hörmətli Vüsal müəllim,
+#
+# Məlumat üçün təşəkkür edirəm. 10 Dekabr tarixində 
+# keçiriləcək təlim seminarında iştirak edəcəyəm.
+#
+# Hörmətlə,
+# Tariyel Talibov
+
+# Friendly ton
+reply2 <- personal_assistant("email_reply",
+                            email_text = email_text,
+                            tone = "friendly")
+
+# Brief (qısa) cavab
+reply3 <- personal_assistant("email_reply",
+                            email_text = email_text,
+                            tone = "brief")
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Inbox prosess etmək
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Çoxlu email
+emails <- list(
+  "Email 1 mətni...",
+  "Email 2 mətni...",
+  "Email 3 mətni..."
+)
+
+# Hamısını prosess et
+result <- personal_assistant("email_process", emails = emails)
+
+# Hər email üçün:
+# - Xülasə
+# - Priority (HIGH/MEDIUM/LOW)
+# - Suggested reply
+            </div>
+
+            <div class="info-box warning">
+                <h4>⚠️ Qeyd</h4>
+                <p>Email Assistant mətnlə işləyir. Gmail integration üçün ayrıca 
+                Gmail API setup lazımdır. Hal-hazırda manual copy-paste.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: CALENDAR -->
+    <div class="content-section" id="section-3">
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon">📆</div>
+                <div class="feature-title">
+                    <h2>Calendar Assistant</h2>
+                    <p class="feature-subtitle">Ağıllı təqvim idarəetməsi</p>
+                </div>
+            </div>
+
+            <div class="feature-path">
+                📁 R/agents/assistants/calendar_assistant.R
+            </div>
+
+            <p style="color: #666; font-size: 1.1em; margin: 20px 0;">
+                Təbii dildən tədbir məlumatını çıxarır və avtomatik təqvimə əlavə edir. 
+                "Sabah saat 10:00-da Ali ilə iclas" - kifayətdir!
+            </p>
+
+            <div class="function-grid">
+                <div class="function-box">
+                    <div class="function-name">add_calendar_event()</div>
+                    <div class="function-desc">
+                        Yeni tədbiri database-dəki təqvimə əlavə edir.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • title - Tədbir adı<br>
+                        • description - Təsvir<br>
+                        • date - Tarix (YYYY-MM-DD)<br>
+                        • time - Vaxt (HH:MM)
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">extract_event_from_text()</div>
+                    <div class="function-desc">
+                        Təbii dildən tədbir məlumatını AI ilə çıxarır.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • text - Təbii dil mətni<br>
+                        (məs: "Sabah saat 15:00-da iclas")
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">auto_schedule_events()</div>
+                    <div class="function-desc">
+                        Çoxlu tədbirləri avtomatik schedule edir.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • events - Təbir siyahısı (mətn və ya JSON)
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 25px; color: #f5576c; font-size: 2em;">💻 İstifadə Nümunələri</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Tədbir əlavə etmək
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Manual əlavə
+personal_assistant("calendar_add",
+                  title = "Q1 İclas",
+                  description = "Rüblük nəticələrin müzakirəsi",
+                  date = "2025-12-10",
+                  time = "14:00")
+
+# Nəticə:
+# 📅 Adding event to calendar...
+# ✅ Event added!
+# 📌 Q1 İclas - 2025-12-10 14:00
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Təbii dildən tədbir çıxartmaq
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Təbii dil
+text <- "Sabah saat 10:00-da Vəli və Əli ilə proyekt müzakirəsi ARTI-də"
+
+# Tədbir çıxart
+event <- personal_assistant("calendar_extract", text = text)
+
+# AI avtomatik çıxarır:
+# {
+#   "title": "Proyekt müzakirəsi",
+#   "description": "Vəli və Əli ilə",
+#   "date": "2025-12-06",
+#   "time": "10:00",
+#   "location": "ARTI",
+#   "participants": ["Vəli", "Əli"]
+# }
+
+# Təqvimə əlavə et
+personal_assistant("calendar_add",
+                  title = event$title,
+                  description = event$description,
+                  date = event$date,
+                  time = event$time)
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Avtomatik scheduling
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Çoxlu tədbir (təbii dillə)
+events <- c(
+  "Sabah saat 09:00-da team meeting",
+  "10 Dekabr saat 14:00-da təlim seminarı",
+  "Gələn həftə cümə axşamı ailə axşamı"
+)
+
+# Hamısını schedule et
+personal_assistant("calendar_schedule", events = events)
+
+# AI hər birini analiz edir və təqvimə əlavə edir
+            </div>
+
+            <div class="info-box info">
+                <h4>🤖 AI Necə İşləyir?</h4>
+                <ul style="margin-left: 20px;">
+                    <li>📝 Təbii dil mətnini analiz edir</li>
+                    <li>📅 Tarix və vaxtı çıxarır ("sabah", "gələn həftə")</li>
+                    <li>👥 İştirakçıları təyin edir</li>
+                    <li>📍 Yeri/location-u tapır</li>
+                    <li>✅ Database-ə əlavə edir</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Continue in next part... -->
+    
+</div>
+
+<script>
+function showSection(index) {
+    const btns = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.content-section');
+    
+    btns.forEach((btn, i) => {
+        if (i === index) {
+            btn.classList.add('active');
+            sections[i].classList.add('active');
+        } else {
+            btn.classList.remove('active');
+            sections[i].classList.remove('active');
+        }
+    });
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyCode(btn) {
+    const block = btn.closest('.code-block');
+    const code = block.textContent
+        .replace(/Köçür|Köçürüldü!/g, '')
+        .replace(/Terminal|RStudio|R|Gündəlik plan yaratmaq|Tapşırıqları prioritetləşdirmək|Növbəti tapşırıq təklifi|Email xülasəsi|Cavab yazmaq|Inbox prosess etmək|Tədbir əlavə etmək|Təbii dildən tədbir çıxartmaq|Avtomatik scheduling|1\. Agent-i yüklə|2\. RStudio-da/g, '')
+        .trim();
+    
+    navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = '✅ Köçürüldü!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+            btn.textContent = 'Köçür';
+            btn.classList.remove('copied');
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>
+
+    <!-- SECTION 4: MEETING -->
+    <div class="content-section" id="section-4">
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon">📋</div>
+                <div class="feature-title">
+                    <h2>Meeting Assistant</h2>
+                    <p class="feature-subtitle">Professional iclas idarəetməsi</p>
+                </div>
+            </div>
+
+            <div class="feature-path">
+                📁 R/agents/assistants/meeting_assistant.R
+            </div>
+
+            <p style="color: #666; font-size: 1.1em; margin: 20px 0;">
+                İclas gündəmi, protokol və optimal vaxt seçimi. AI professional formatda 
+                tam strukturlu sənədlər yaradır.
+            </p>
+
+            <div class="function-grid">
+                <div class="function-box">
+                    <div class="function-name">generate_meeting_agenda()</div>
+                    <div class="function-desc">
+                        Professional iclas gündəmi yaradır: məqsəd, mövzular, vaxt bölgüsü.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • meeting_title - İclas mövzusu<br>
+                        • participants - İştirakçılar<br>
+                        • topics - Müzakirə mövzuları<br>
+                        • duration - Müddət (dəqiqə)
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">generate_meeting_minutes()</div>
+                    <div class="function-desc">
+                        İclas qeydlərindən professional protokol hazırlayır.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • meeting_title - İclas adı<br>
+                        • notes - İclas qeydləri
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">suggest_meeting_time()</div>
+                    <div class="function-desc">
+                        İştirakçılar və müddətə uyğun optimal 3 vaxt variantı təklif edir.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • participants - İştirakçılar<br>
+                        • duration - Müddət (dəqiqə)<br>
+                        • date - Tarix (optional)
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 25px; color: #f5576c; font-size: 2em;">💻 İstifadə Nümunələri</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        İclas gündəmi yaratmaq
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# İclas məlumatları
+agenda <- personal_assistant("meeting_agenda",
+  meeting_title = "Q4 Performans İcmalı",
+  participants = c("Tariyel", "Vəli", "Leyla", "Nigar"),
+  topics = c(
+    "Q4 Nəticələri",
+    "2025 Planlaşdırma",
+    "Budget təklifi",
+    "Yeni layihələr"
+  ),
+  duration = 90
+)
+
+# Nəticə:
+# ✅ Meeting agenda created!
+# 📄 File: data/meetings/agenda_Q4_Performans_İcmalı_20251205.md
+#
+# # 📋 İCLAS GÜNDƏMİ
+#
+# ## 📊 Əsas Məlumat
+# - **Tarix:** 10 Dekabr 2025
+# - **Vaxt:** 10:00-11:30
+# - **Müddət:** 90 dəqiqə
+# - **İştirakçılar:** Tariyel, Vəli, Leyla, Nigar
+#
+# ## 🎯 Məqsəd
+# Q4 nəticələrinin təhlili və 2025-ci il planlarının müzakirəsi
+#
+# ## 📝 Gündəm
+#
+# ### 1. Açılış (5 dəq)
+# ...
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        İclas protokolu
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# İclas qeydləri
+notes <- "
+- Q4 nəticələri müzakirə edildi
+- 2025 üçün 3 yeni layihə təklif olundu
+- Budget 15% artım təklif edilir
+- Vəli: Test platforması yeniləməsi lazımdır
+- Qərar: Yanvar ayında yenidən görüş
+"
+
+# Protokol yarat
+minutes <- personal_assistant("meeting_minutes",
+  meeting_title = "Q4 Performans İcmalı",
+  notes = notes
+)
+
+# Nəticə:
+# ✅ Meeting minutes created!
+# 📄 File: data/meetings/minutes_Q4_Performans_İcmalı_20251205.md
+#
+# # 📋 İCLAS PROTOKOLU
+#
+# ## 💬 Müzakirə Edilən Məsələlər
+# 1. Q4 nəticələrinin təhlili
+# 2. 2025-ci il layihə təklifləri
+# ...
+#
+# ## ✅ Qəbul Edilən Qərarlar
+# - Budget 15% artırılması təklifi qəbul edildi
+# - Test platforması yeniləməsi prioritet olaraq təyin edildi
+# ...
+#
+# ## 📌 Action Items
+# | Tapşırıq | Məsul | Deadline |
+# |----------|-------|----------|
+# | Test platforması analizi | Vəli | 15.12.2025 |
+# | Budget təklifi hazırlama | Tariyel | 20.12.2025 |
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Optimal vaxt təklifi
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Vaxt təklifi al
+suggestions <- personal_assistant("meeting_time",
+  participants = c("Tariyel", "Vəli", "Ali"),
+  duration = 60,
+  date = Sys.Date() + 1
+)
+
+# Nəticə:
+# ✅ Time suggestions:
+#
+# 1. 10:00 - Səhər saatları, hər kəs fresh və fokusludur
+# 2. 14:30 - Nahardan sonra, amma yorğunluq hiss edilmədən
+# 3. 11:00 - Səhər planlaşdırmasından sonra, günorta yeməyindən əvvəl
+            </div>
+
+            <div class="info-box success">
+                <h4>📋 Gündəm Strukturu</h4>
+                <ul style="margin-left: 20px;">
+                    <li>📊 Əsas məlumat (tarix, vaxt, iştirakçılar)</li>
+                    <li>🎯 İclas məqsədi</li>
+                    <li>📝 Gündəm (vaxt bölgüsü ilə)</li>
+                    <li>📌 Hazırlıq materialları</li>
+                    <li>✅ Gözlənilən nəticələr</li>
+                </ul>
+            </div>
+
+            <div class="info-box warning">
+                <h4>💡 Best Practices</h4>
+                <ul style="margin-left: 20px;">
+                    <li>⏰ 60-90 dəqiqə optimal iclasıdır</li>
+                    <li>📋 Gündəm əvvəlcədən paylaşın</li>
+                    <li>✅ Action items clear və deadline ilə</li>
+                    <li>📄 Protokolu 24 saat ərzində göndərin</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: RESEARCH -->
+    <div class="content-section" id="section-5">
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon">📚</div>
+                <div class="feature-title">
+                    <h2>Research Assistant</h2>
+                    <p class="feature-subtitle">Akademik tədqiqat dəstəyi</p>
+                </div>
+            </div>
+
+            <div class="feature-path">
+                📁 R/agents/assistants/research_assistant.R
+            </div>
+
+            <p style="color: #666; font-size: 1.1em; margin: 20px 0;">
+                Elmi məqalə, literature review və research proposal yazır. 
+                GPT-5 Pro ilə akademik səviyyədə məzmun yaradır.
+            </p>
+
+            <div class="function-grid">
+                <div class="function-box">
+                    <div class="function-name">generate_research_article()</div>
+                    <div class="function-desc">
+                        Tam strukturlu akademik məqalə yaradır: giriş, metodologiya, nəticə, müzakirə.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • topic - Tədqiqat mövzusu<br>
+                        • structure - Məqalə strukturu<br>
+                        • length - "short", "medium", "long"
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">generate_literature_review()</div>
+                    <div class="function-desc">
+                        Ədəbiyyat icmalı yaradır: tarixçə, nəzəriyyələr, müasir tədqiqatlar.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • topic - Mövzu<br>
+                        • sources - Mənbə sayı (default: 10)
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">generate_research_proposal()</div>
+                    <div class="function-desc">
+                        Research proposal hazırlayır: problem, məqsəd, metodologiya, büdcə.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • topic - Tədqiqat mövzusu<br>
+                        • objectives - Məqsədlər siyahısı
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 25px; color: #f5576c; font-size: 2em;">💻 İstifadə Nümunələri</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Elmi məqalə yazmaq
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Məqalə yarat
+article <- personal_assistant("research_article",
+  topic = "Süni İntellektin Təhsildə Tətbiqi",
+  length = "medium"
+)
+
+# Nəticə:
+# ✅ Research article created!
+# 📄 File: data/research/research_Süni_İntellektin_Təhsildə_Tətbiqi_20251205.md
+# 📊 Length: medium (~3000 söz)
+#
+# # SÜNİ İNTELLEKTİN TƏHSİLDƏ TƏTBİQİ
+#
+# ## XÜLASƏ
+# Bu tədqiqat süni intellektin müasir təhsil sistemlərində...
+#
+# ## GİRİŞ
+# Son illər süni intellekt texnologiyalarının sürətli inkişafı...
+#
+# ## METODOLOGİYA
+# Tədqiqat mixed-method yanaşması ilə aparılmışdır...
+#
+# ## NƏTİCƏLƏR
+# Analiz göstərir ki, AI tools tələbələrin performansını...
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Literature review
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Ədəbiyyat icmalı
+review <- personal_assistant("research_review",
+  topic = "Computer Adaptive Testing",
+  sources = 15
+)
+
+# Nəticə:
+# ✅ Literature review created!
+# 📄 File: data/research/literature_review_Computer_Adaptive_Testing_20251205.md
+#
+# # COMPUTER ADAPTIVE TESTING ÜZRƏ ƏDƏBİYYAT İCMALI
+#
+# ## 1. GİRİŞ
+# Computer Adaptive Testing (CAT) müasir psixometriyanın...
+#
+# ## 2. TARİXÇƏ VƏ İNKİŞAF
+# CAT konsepsiyası 1970-ci illərdə Lord tərəfindən...
+#
+# ## 3. ƏSAS NƏZƏRİYYƏLƏR
+# Item Response Theory (IRT) CAT-ın nəzəri əsasını təşkil edir...
+#
+# ## 4. MÜASİR TƏDQIQATLAR
+# Son 5 il ərzində aparılmış tədqiqatlar göstərir ki...
+#
+# ## 5. RESEARCH GAPS
+# Mövcud ədəbiyyatın təhlili aşağıdakı boşluqları göstərir...
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Research proposal
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Proposal hazırla
+proposal <- personal_assistant("research_proposal",
+  topic = "AI-powered Formative Assessment System",
+  objectives = c(
+    "AI əsaslı assessment tool hazırlamaq",
+    "Real-time feedback sistemi yaratmaq",
+    "500 tələbə ilə pilot test",
+    "Effectiveness-i ölçmək"
+  )
+)
+
+# Nəticə:
+# ✅ Research proposal created!
+# 📄 File: data/research/proposal_AI-powered_Formative_Assessment_System_20251205.md
+#
+# # TƏDQİQAT TƏKLİFİ
+#
+# ## 1. TƏDQİQATIN ADDI
+# AI-powered Formative Assessment System
+#
+# ## 2. GİRİŞ VƏ PROBLEM
+# Müasir təhsil sistemlərində formative assessment...
+#
+# ## 3. TƏDQİQAT MƏQSƏD VƏ SÜALLARı
+# - AI əsaslı assessment tool hazırlamaq
+# - Real-time feedback sistemi yaratmaq...
+#
+# ## 5. METODOLOGİYA
+# - Research design: Mixed-methods
+# - Sample: 500 tələbə (10 məktəb)
+# - Data collection: Pre-test, post-test, surveys...
+#
+# ## 7. VAXTKEÇİDİ
+# | Mərhələ | Müddət | Əsas fəaliyyətlər |
+# |---------|--------|-------------------|
+# | Phase 1 | Ay 1-3 | Tool development |
+# | Phase 2 | Ay 4-9 | Pilot testing |
+# ...
+            </div>
+
+            <div class="info-box info">
+                <h4>🎓 Akademik Standartlar</h4>
+                <ul style="margin-left: 20px;">
+                    <li>📚 APA citation format</li>
+                    <li>🔬 Methodology ətraflı izah edilir</li>
+                    <li>📊 Statistical analysis planı</li>
+                    <li>✅ Ethical considerations</li>
+                    <li>💡 Clear research questions</li>
+                    <li>🎯 Expected contributions</li>
+                </ul>
+            </div>
+
+            <div class="info-box success">
+                <h4>✨ GPT-5 Pro İmkanları</h4>
+                <p>Research Assistant GPT-5 Pro model istifadə edir:</p>
+                <ul style="margin-left: 20px;">
+                    <li>🧠 PhD səviyyəsində məzmun</li>
+                    <li>📖 Geniş akademik knowledge</li>
+                    <li>🔍 Critical thinking və analysis</li>
+                    <li>📝 Professional academic writing</li>
+                    <li>🎯 Research methodology expertise</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6: MEMORY -->
+    <div class="content-section" id="section-6">
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-icon">🧠</div>
+                <div class="feature-title">
+                    <h2>Memory Assistant</h2>
+                    <p class="feature-subtitle">Kontekst və söhbət yaddaşı</p>
+                </div>
+            </div>
+
+            <div class="feature-path">
+                📁 R/agents/assistants/memory_assistant.R
+            </div>
+
+            <p style="color: #666; font-size: 1.1em; margin: 20px 0;">
+                Keçmiş söhbətləri, məlumatları və konteksti yadda saxlayır. 
+                Siz danışdıqca "öyrənir" və sonra xatırlayır.
+            </p>
+
+            <div class="function-grid">
+                <div class="function-box">
+                    <div class="function-name">remember_info()</div>
+                    <div class="function-desc">
+                        Mühüm məlumatı database-də yadda saxlayır.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • info - Məlumat<br>
+                        • category - Kateqoriya (personal, work, preference)
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">recall_info()</div>
+                    <div class="function-desc">
+                        Yadda saxlanmış məlumatı keyword və ya kateqoriyaya görə tapır.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • keyword - Açar söz<br>
+                        • category - Kateqoriya filter
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">save_context()</div>
+                    <div class="function-desc">
+                        Söhbət kontekstini yadda saxlayır (conversation history).
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • conversation_id - Söhbət ID<br>
+                        • context - Kontekst məlumatı
+                    </div>
+                </div>
+
+                <div class="function-box">
+                    <div class="function-name">retrieve_context()</div>
+                    <div class="function-desc">
+                        Keçmiş söhbət kontekstini geri qaytarır.
+                    </div>
+                    <div class="function-params">
+                        <strong>Parametrlər:</strong><br>
+                        • conversation_id - Söhbət ID<br>
+                        • last_n - Son N kontekst
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 25px; color: #f5576c; font-size: 2em;">💻 İstifadə Nümunələri</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Məlumat yadda saxlamaq
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Personal məlumat
+personal_assistant("remember",
+  info = "Sevimli proqramlaşdırma dili: R",
+  category = "preference"
+)
+
+# İş məlumatı
+personal_assistant("remember",
+  info = "ARTI-də Deputy Director olaraq işləyirəm",
+  category = "work"
+)
+
+# Layihə məlumatı
+personal_assistant("remember",
+  info = "EDU-INSIGHT AI v5.0 layihəsini hazırlayıram",
+  category = "work"
+)
+
+# Nəticə:
+# 🧠 Remembering information...
+# ✅ Information remembered!
+# 📝 EDU-INSIGHT AI v5.0 layihəsini hazırlayıram
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Məlumat xatırlamaq
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Keyword ilə axtar
+personal_assistant("recall", keyword = "ARTI")
+
+# Nəticə:
+# 🔎 Recalling information...
+# ✅ Found 2 memories:
+#
+# [work] ARTI-də Deputy Director olaraq işləyirəm
+# [work] 22 məktəb ARTI sisteminə qoşulub
+
+# Kateqoriya ilə
+personal_assistant("recall", category = "preference")
+
+# Nəticə:
+# [preference] Sevimli proqramlaşdırma dili: R
+# [preference] Səhər 09:00-da işə başlamağı xoşlayıram
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">
+                        <span class="code-lang">R</span>
+                        Kontekst yaddaşı
+                    </span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# Söhbət kontekstini saxla
+personal_assistant("context_save",
+  conversation_id = "daily_planning_2025",
+  context = "Bugün 5 tapşırıq prioritize etdik və gündəlik plan yaratdıq"
+)
+
+# Keçmiş konteksti geri al
+contexts <- personal_assistant("context",
+  conversation_id = "daily_planning_2025",
+  last_n = 5
+)
+
+# AI kontekstləri xülasə edə bilər
+summary <- generate_context_summary(contexts)
+
+# Nəticə:
+# Son həftə ərzində:
+# - 3 dəfə gündəlik plan yaratdıq
+# - Email assistant 12 email prosess etdi
+# - 2 iclas gündəmi hazırlandı
+# - 1 research article yazıldı
+            </div>
+
+            <div class="info-box success">
+                <h4>🎯 Yaddaş Kateqoriyaları</h4>
+                <ul style="margin-left: 20px;">
+                    <li>👤 <strong>personal</strong> - Şəxsi məlumat</li>
+                    <li>💼 <strong>work</strong> - İş məlumatları</li>
+                    <li>⚙️ <strong>preference</strong> - Üstünlüklər</li>
+                    <li>📚 <strong>knowledge</strong> - Öyrənilən faktlar</li>
+                    <li>🎯 <strong>goals</strong> - Məqsədlər və planlar</li>
+                </ul>
+            </div>
+
+            <div class="info-box warning">
+                <h4>🔒 Privacy & Security</h4>
+                <p>Bütün məlumatlar local database-də (SQLite) saxlanılır. 
+                Heç bir məlumat cloud-a göndərilmir. Siz tam kontroldasınız.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 7: EXAMPLES -->
+    <div class="content-section" id="section-7">
+        <div class="feature-card">
+            <h2 style="color: #f5576c; margin-bottom: 30px; font-size: 2.5em;">💡 Praktik Nümunələr</h2>
+            
+            <p style="color: #666; font-size: 1.1em; margin-bottom: 40px;">
+                Real həyat ssenarilərində Personal Assistant necə işləyir? 
+                Gündəlik işdə istifadə nümunələri.
+            </p>
+
+            <div class="example-showcase">
+                <h3>🎬 İstifadə Ssenarilər</h3>
+                
+                <div class="example-tabs">
+                    <div class="example-tab active" onclick="showExample(0)">Səhər Rutini</div>
+                    <div class="example-tab" onclick="showExample(1)">Email Prosessi</div>
+                    <div class="example-tab" onclick="showExample(2)">İclas Hazırlığı</div>
+                    <div class="example-tab" onclick="showExample(3)">Tədqiqat İşi</div>
+                </div>
+
+                <div class="example-content active" id="example-0">
+                    <div class="use-case">
+                        <div class="use-case-title">
+                            🌅 Ssenari 1: Səhər İşə Başlayanda
+                        </div>
+                        
+                        <p style="margin: 15px 0;"><strong>Vəziyyət:</strong> Saat 09:00, işə gəldiniz. Günü planlaşdırmaq lazımdır.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <code style="color: #f5576c;">
+# 1. Keçmiş konteksti yüklə<br>
+contexts <- personal_assistant("context", last_n = 3)<br>
+<br>
+# 2. Bugünkü tapşırıqları al və prioritize et<br>
+plan <- personal_assistant("plan", date = Sys.Date())<br>
+<br>
+# 3. Növbəti tapşırığı öyrən<br>
+personal_assistant("suggest", context = "morning")<br>
+<br>
+# Nəticə: AI deyir "Ən çətin tapşırıq 'Hesabat yazmaq'-la başla"
+                            </code>
+                        </div>
+                        
+                        <p><strong>⏱️ Vaxt qənaəti:</strong> 15 dəqiqə</p>
+                        <p><strong>✨ Fayda:</strong> Strukturlu və prioritetli gün</p>
+                    </div>
+                </div>
+
+                <div class="example-content" id="example-1">
+                    <div class="use-case">
+                        <div class="use-case-title">
+                            📧 Ssenari 2: 20 Email Prosessi
+                        </div>
+                        
+                        <p style="margin: 15px 0;"><strong>Vəziyyət:</strong> 20 oxunmamış email var. Hamısını tez prosess etmək lazımdır.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <code style="color: #f5576c;">
+# 1. Emailləri Gmail-dən kopyala (manual)<br>
+emails <- c(<br>
+&nbsp;&nbsp;"Email 1 tam mətni...",<br>
+&nbsp;&nbsp;"Email 2 tam mətni...",<br>
+&nbsp;&nbsp;# ... 20 email<br>
+)<br>
+<br>
+# 2. Hamısını prosess et<br>
+results <- personal_assistant("email_process", emails = emails)<br>
+<br>
+# 3. HIGH priority-lərə cavab yaz<br>
+high_priority <- results[sapply(results, function(x) x$priority == "HIGH")]<br>
+<br>
+for (email in high_priority) {<br>
+&nbsp;&nbsp;cat("\n--- EMAIL ---\n")<br>
+&nbsp;&nbsp;cat(email$summary, "\n")<br>
+&nbsp;&nbsp;cat("\n--- TƏKLİF OLUNAN CAVAB ---\n")<br>
+&nbsp;&nbsp;cat(email$suggested_reply, "\n")<br>
+}
+                            </code>
+                        </div>
+                        
+                        <p><strong>⏱️ Vaxt qənaəti:</strong> 1 saat</p>
+                        <p><strong>✨ Fayda:</strong> Sürətli prioritization və hazır cavablar</p>
+                    </div>
+                </div>
+
+                <div class="example-content" id="example-2">
+                    <div class="use-case">
+                        <div class="use-case-title">
+                            📋 Ssenari 3: Mühüm İclas Hazırlığı
+                        </div>
+                        
+                        <p style="margin: 15px 0;"><strong>Vəziyyət:</strong> Sabah Board Meeting var. Gündəm və material hazırlamaq lazımdır.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <code style="color: #f5576c;">
+# 1. İclas gündəmi yarat<br>
+agenda <- personal_assistant("meeting_agenda",<br>
+&nbsp;&nbsp;meeting_title = "Board Meeting - Q4 Review",<br>
+&nbsp;&nbsp;participants = c("Director", "Deputies", "HODs"),<br>
+&nbsp;&nbsp;topics = c(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Q4 Financial Results",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Strategic Initiatives Progress",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"2025 Budget Proposal",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"Risk Assessment"<br>
+&nbsp;&nbsp;),<br>
+&nbsp;&nbsp;duration = 120<br>
+)<br>
+<br>
+# 2. Gündəmi iştirakçılara göndər (email)<br>
+# (Manual və ya email integration ilə)<br>
+<br>
+# 3. Presentation materialları hazırla<br>
+# (Ayrıca R kod və ya Power BI)<br>
+<br>
+# 4. İclas vaxtını təqvimə əlavə et<br>
+personal_assistant("calendar_add",<br>
+&nbsp;&nbsp;title = "Board Meeting - Q4 Review",<br>
+&nbsp;&nbsp;description = "See agenda file",<br>
+&nbsp;&nbsp;date = Sys.Date() + 1,<br>
+&nbsp;&nbsp;time = "10:00"<br>
+)
+                            </code>
+                        </div>
+                        
+                        <p><strong>⏱️ Vaxt qənaəti:</strong> 2 saat</p>
+                        <p><strong>✨ Fayda:</strong> Professional struktur, heç nə unudulmur</p>
+                    </div>
+                </div>
+
+                <div class="example-content" id="example-3">
+                    <div class="use-case">
+                        <div class="use-case-title">
+                            📚 Ssenari 4: Tədqiqat Məqaləsi
+                        </div>
+                        
+                        <p style="margin: 15px 0;"><strong>Vəziyyət:</strong> Journal üçün məqalə yazmaq lazımdır. Deadline 2 həftə sonra.</p>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <code style="color: #f5576c;">
+# Day 1: Literature review<br>
+review <- personal_assistant("research_review",<br>
+&nbsp;&nbsp;topic = "AI in Adaptive Learning Systems",<br>
+&nbsp;&nbsp;sources = 20<br>
+)<br>
+<br>
+# Day 3-5: Məqalə yazısı<br>
+article <- personal_assistant("research_article",<br>
+&nbsp;&nbsp;topic = "AI-Powered Adaptive Learning in Higher Education",<br>
+&nbsp;&nbsp;length = "long"<br>
+)<br>
+<br>
+# Day 6-7: Redaktə və əlavələr<br>
+# (AI draft-ı əsas kimi istifadə et, öz məlumatlarını əlavə et)<br>
+<br>
+# Day 8: Final review<br>
+# (Colleagues ilə share et, feedback al)<br>
+<br>
+# Day 9-10: Submit<br>
+# Məqalə hazırdır!
+                            </code>
+                        </div>
+                        
+                        <p><strong>⏱️ Vaxt qənaəti:</strong> 5-7 gün</p>
+                        <p><strong>✨ Fayda:</strong> Strong draft, comprehensive literature review, professional structure</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <h3 style="color: #333; margin-bottom: 25px;">🚀 Quick Reference - Tez Əlçatan</h3>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">
+                            <span class="code-lang">Terminal</span>
+                            Ən çox istifadə edilən komandalar
+                        </span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+cd ~/Desktop/edu-insight-ai
+
+# Load assistant
+source("R/api_functions.R")
+source("R/agents/assistants/master_personal_assistant.R")
+
+# ═══════════════════════════════════════
+# GÜNDƏLIK İSTİFADƏ
+# ═══════════════════════════════════════
+
+# Səhər rutini
+personal_assistant("plan")                    # Gündəlik plan
+personal_assistant("suggest", "morning")      # Növbəti tapşırıq
+
+# Email
+personal_assistant("email_summary", text)     # Xülasə
+personal_assistant("email_reply", text)       # Cavab
+
+# Təqvim
+personal_assistant("calendar_extract", text)  # Mətndən tədbir
+personal_assistant("calendar_add", ...)       # Tədbir əlavə et
+
+# İclas
+personal_assistant("meeting_agenda", ...)     # Gündəm
+personal_assistant("meeting_minutes", ...)    # Protokol
+
+# Tədqiqat
+personal_assistant("research_article", topic) # Məqalə
+personal_assistant("research_review", topic)  # Literature review
+
+# Yaddaş
+personal_assistant("remember", info)          # Yadda saxla
+personal_assistant("recall", keyword)         # Xatırla
+
+# ═══════════════════════════════════════
+# KOMANDA SİYAHISI
+# ═══════════════════════════════════════
+
+personal_assistant("help")                    # Bütün komandalar
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL CARD -->
+        <div class="feature-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; text-align: center;">
+            <h2 style="color: white; margin-bottom: 25px; font-size: 2.5em;">🎉 Hazırsınız!</h2>
+            
+            <p style="font-size: 1.3em; margin-bottom: 30px; opacity: 0.95;">
+                İndi sizin öz Personal AI Assistant-ınız var!
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin: 40px 0;">
+                <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3em; margin-bottom: 10px;">📅</div>
+                    <div style="font-size: 1.1em; font-weight: bold;">Daily Planning</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3em; margin-bottom: 10px;">📧</div>
+                    <div style="font-size: 1.1em; font-weight: bold;">Email Management</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3em; margin-bottom: 10px;">📆</div>
+                    <div style="font-size: 1.1em; font-weight: bold;">Smart Calendar</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3em; margin-bottom: 10px;">📋</div>
+                    <div style="font-size: 1.1em; font-weight: bold;">Meeting Assistant</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3em; margin-bottom: 10px;">📚</div>
+                    <div style="font-size: 1.1em; font-weight: bold;">Research Helper</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="font-size: 3em; margin-bottom: 10px;">🧠</div>
+                    <div style="font-size: 1.1em; font-weight: bold;">Memory System</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.3);">
+                <p style="opacity: 0.9; margin-bottom: 15px;">
+                    EDU-INSIGHT AI v5.0 | Personal AI Assistant v1.0
+                </p>
+                <p style="opacity: 0.8;">
+                    © 2025 Tariyel Talibov | ARTI<br>
+                    <a href="https://ttariyel.tech" style="color: white;">ttariyel.tech</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showExample(index) {
+    const tabs = document.querySelectorAll('.example-tab');
+    const contents = document.querySelectorAll('.example-content');
+    
+    tabs.forEach((tab, i) => {
+        if (i === index) {
+            tab.classList.add('active');
+            contents[i].classList.add('active');
+        } else {
+            tab.classList.remove('active');
+            contents[i].classList.remove('active');
+        }
+    });
+}
+</script>
+
+</body>
+</html>

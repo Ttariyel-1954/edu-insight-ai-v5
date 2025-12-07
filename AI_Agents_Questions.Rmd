@@ -1,0 +1,920 @@
+---
+title: "AI Agents - 60 Praktik Sual Toplusu"
+subtitle: "EDU-INSIGHT AI v5.0 - Agent Sistemi Təlim Materialı"
+author: "Tariyel Talibov"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: 
+      collapsed: false
+      smooth_scroll: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    number_sections: true
+    css: styles.css
+---
+```{css, echo=FALSE}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.8;
+  color: #333;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+}
+
+h1 {
+  color: #667eea;
+  border-bottom: 4px solid #667eea;
+  padding-bottom: 10px;
+  margin-top: 40px;
+}
+
+h2 {
+  color: #764ba2;
+  border-left: 5px solid #764ba2;
+  padding-left: 15px;
+  margin-top: 30px;
+}
+
+h3 {
+  color: #555;
+  margin-top: 25px;
+}
+
+.question-box {
+  background: linear-gradient(135deg, #667eea22 0%, #764ba233 100%);
+  border-left: 5px solid #667eea;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.category-badge {
+  display: inline-block;
+  background: #667eea;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.difficulty {
+  float: right;
+  font-size: 0.85em;
+  color: #666;
+}
+
+.beginner { color: #4caf50; font-weight: bold; }
+.intermediate { color: #ff9800; font-weight: bold; }
+.advanced { color: #f44336; font-weight: bold; }
+
+code {
+  background: #f4f4f4;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #d63384;
+}
+
+.note {
+  background: #fff3cd;
+  border: 2px solid #ffc107;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.tip {
+  background: #d1ecf1;
+  border: 2px solid #17a2b8;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.warning {
+  background: #f8d7da;
+  border: 2px solid #f44336;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+```
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  comment = "#>",
+  fig.width = 8,
+  fig.height = 6,
+  dpi = 300
+)
+```
+
+# 🎯 GİRİŞ
+
+Bu sənəd **EDU-INSIGHT AI v5.0** sistemindəki **6 AI Agent** üçün hazırlanmış **60 praktik sual** toplusudur.
+
+:::{.note}
+**📝 Qeyd:** Hər agent üçün 10 sual verilmişdir. Suallar **asan**dan **çətin**ə doğru sıralanıb.
+:::
+
+:::{.tip}
+**💡 Məsləhət:** Agent-lərə sual verərkən:
+
+- **Dəqiq** olun - kontekst verin
+- **Konkret** nümunələr istəyin  
+- **Addım-addım** cavab istəyin
+- Anlamadığınız yerdə **yenidən soruşun**
+:::
+
+---
+
+# 🎓 TESTOLOGY AGENT
+
+<div class="category-badge">Test Hazırlama</div>
+<div class="category-badge">Psixometriya</div>
+<div class="category-badge">Sual Analizi</div>
+
+## Suallar {.tabset}
+
+### Sual 1
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**40 suallıq riyaziyyat testi üçün test spesifikasiyası (blueprint) necə hazırlanır?**
+
+Mövzular:
+
+- Ədədlər (25%)
+- Cəbr (30%)  
+- Həndəsə (25%)
+- Ehtimal (20%)
+
+</div>
+
+### Sual 2
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Multiple choice sual hazırlayarkən distractor-lar (yanlış cavab variantları) necə olmalıdır?**
+
+Mövzu: Azərbaycan tarixi  
+Sual tipi: Faktual məlumat
+</div>
+
+### Sual 3
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Fizika fənni üçün Bloom taksonomiyasının 6 səviyyəsinə uyğun sual nümunələri ver.**
+
+Mövzu: Mexanika - Newton qanunları
+</div>
+
+### Sual 4
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**30 suallıq test üçün Cronbach Alpha necə hesablanır? R kodunu ver.**
+
+Data: 100 şagird, 30 sual (0/1)
+</div>
+
+### Sual 5
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Item difficulty (p-value) nədir və necə interpretasiya olunur?**
+
+Nümunə:
+
+- Item 1: p = 0.85
+- Item 2: p = 0.50  
+- Item 3: p = 0.15
+</div>
+
+### Sual 6
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Point-biserial correlation nədir və bu item düzgündür?**
+
+Item 15 üçün:
+
+- Point-biserial = 0.15
+- p-value = 0.55
+- Nə etməliyəm?
+</div>
+
+### Sual 7
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Çox çətin sual (p < 0.20) və çox asan sual (p > 0.80) nə vaxt istifadə edilməlidir?**
+
+Test tipi: Achievement test (40 sual)
+</div>
+
+### Sual 8
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**KR-20 və KR-21 fərqi nədir? Hansını nə vaxt istifadə edim?**
+
+Test: 50 suallıq çoxseçimli test  
+Variance: Items arası fərqli
+</div>
+
+### Sual 9
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Test reliability 0.65 çıxdı. Necə artırım? Praktik strategiyalar ver.**
+
+Hal-hazırda:
+
+- 30 sual
+- Cronbach Alpha = 0.65
+- Item-total correlation: 0.20-0.50 arası
+</div>
+
+### Sual 10
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Content validity necə təmin edilir? Validation strategiyası hazırla.**
+
+Test: 60 suallıq fizika final eksamen  
+Müfridat: 8 mövzu, 120 saat dərs
+</div>
+
+---
+
+# 📊 IRT AGENT
+
+<div class="category-badge">Item Response Theory</div>
+<div class="category-badge">IRT Modelləri</div>
+<div class="category-badge">Parametr Analizi</div>
+
+## Suallar {.tabset}
+
+### Sual 1
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**IRT nədir və Classical Test Theory-dən fərqi nədir?**
+
+Sadə dillə izah et, praktik nümunə ver.
+</div>
+
+### Sual 2
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**1PL, 2PL və 3PL modellərinin fərqi nədir?**
+
+Hər birini nə vaxt istifadə etməliyəm?
+</div>
+
+### Sual 3
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Item difficulty parametri (b) necə interpretasiya olunur?**
+
+Nümunə:
+
+- Item A: b = -1.5
+- Item B: b = 0.0
+- Item C: b = 2.0
+</div>
+
+### Sual 4
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**`mirt` paketi ilə 30 sual üçün 2PL model qur. R kodu ver.**
+
+Data: `test_data.csv` (500 şagird × 30 sual, 0/1)
+</div>
+
+### Sual 5
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Discrimination parametri (a) nə deməkdir?**
+
+Item 12 üçün:
+
+- a = 0.3
+- b = 1.2
+
+Bu item haqqında nə deyə bilərəm?
+</div>
+
+### Sual 6
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Item Characteristic Curve (ICC) necə çəkilir? Kod ver.**
+
+Model: 2PL  
+Items: 5 item göstər
+</div>
+
+### Sual 7
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Theta (θ) nədir və necə hesablanır?**
+
+Şagird 30 sualdan 22-ni düzgün cavabladı.  
+Onun ability level-i nə qədərdir?
+</div>
+
+### Sual 8
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Model fit statistics necə yoxlanır? Chi-square, RMSEA, CFI.**
+
+Model: 3PL, 40 item, 1000 şagird  
+Kod və interpretasiya ver.
+</div>
+
+### Sual 9
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Differential Item Functioning (DIF) analizi necə aparılır?**
+
+Qruplar: Oğlan vs Qız  
+30 item, 500 şagird  
+R kodu və interpretasiya.
+</div>
+
+### Sual 10
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Graded Response Model (GRM) nə vaxt və necə istifadə olunur?**
+
+Data: Likert scale (1-5), 20 item, 300 respondent  
+Tam kod və nəticə interpretasiyası.
+</div>
+
+---
+
+# 📈 STATISTICS AGENT
+
+<div class="category-badge">Statistik Testlər</div>
+<div class="category-badge">Data Analysis</div>
+<div class="category-badge">R Proqramlaşdırma</div>
+
+## Suallar {.tabset}
+
+### Sual 1
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**İki qrupun ortalama ballarını müqayisə etmək üçün hansı testi istifadə edim?**
+
+Qrup A: 30 şagird  
+Qrup B: 35 şagird  
+Hər qrup final imtahanı verdi (0-100 bal)
+</div>
+
+### Sual 2
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Normal paylanma yoxlaması necə aparılır? R kodu ver.**
+
+Data: 200 şagirdin test balları
+</div>
+
+### Sual 3
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Descriptive statistics (mean, median, sd, min, max) necə hesablanır?**
+
+Data: `scores <- c(45, 67, 89, 56, 78, 90, 34, 88, 76, 65)`
+</div>
+
+### Sual 4
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Independent samples t-test necə aparılır? Tam kod və interpretasiya.**
+
+Qrup A balları: 75, 80, 85, 70, 90  
+Qrup B balları: 65, 70, 75, 68, 72
+</div>
+
+### Sual 5
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**ANOVA nə vaxt istifadə olunur? 3 qrupu müqayisə et.**
+
+Qrup A: Traditional teaching  
+Qrup B: Online teaching  
+Qrup C: Blended learning  
+Hər qrup: 25 şagird
+</div>
+
+### Sual 6
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Correlation analysis necə aparılır? Pearson vs Spearman.**
+
+İki dəyişən:
+
+- Study time (saat)
+- Exam score (0-100)
+
+200 şagird
+</div>
+
+### Sual 7
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Linear regression modeli qur və interpretasiya et.**
+
+Dependent: Final exam score  
+Independent: Midterm score, attendance %, study hours
+
+150 şagird
+</div>
+
+### Sual 8
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Chi-square test nə vaxt və necə istifadə olunur?**
+
+Data: 
+
+- Kişi/Qadın × Pass/Fail
+- 300 şagird
+- Pass rate fərqli görünür
+
+Kod və interpretasiya.
+</div>
+
+### Sual 9
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Repeated measures ANOVA necə aparılır?**
+
+Pre-test, Mid-test, Post-test  
+Eyni 40 şagird  
+3 ölçüm zamanı bal dəyişir?
+</div>
+
+### Sual 10
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Multiple regression model qur. Assumptions yoxla, model fit təhlil et.**
+
+Dependent: Academic achievement  
+Predictors: IQ, motivation, study time, SES, prior knowledge
+
+500 şagird, tam analiz və visualizations.
+</div>
+
+---
+
+# 🔬 RESEARCH AGENT
+
+<div class="category-badge">Tədqiqat Dizaynı</div>
+<div class="category-badge">Metodologiya</div>
+<div class="category-badge">Academic Writing</div>
+
+## Suallar {.tabset}
+
+### Sual 1
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Quantitative və qualitative research fərqi nədir?**
+
+Hər biri üçün nümunə ver.
+</div>
+
+### Sual 2
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Research question necə formalaşdırılır?**
+
+Mövzu: Onlayn təhsilin effektivliyi  
+3 research question yaz.
+</div>
+
+### Sual 3
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**Sample size necə təyin edilir?**
+
+Population: 5000 şagird  
+Confidence level: 95%  
+Margin of error: 5%
+</div>
+
+### Sual 4
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Experimental və quasi-experimental design fərqi nədir?**
+
+Hər biri üçün praktik nümunə ver.
+</div>
+
+### Sual 5
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Random sampling strategiyası hazırla.**
+
+Population: 10 məktəb, 3000 şagird  
+Lazım: 300 şagird sample  
+Necə seçim?
+</div>
+
+### Sual 6
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Survey questionnaire necə dizayn edilir?**
+
+Topic: Müəllim təlim metodları  
+5-point Likert scale  
+5 demographic, 20 content sualı
+</div>
+
+### Sual 7
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Literature review necə strukturlaşdırılır?**
+
+Topic: Computer-Assisted Language Learning  
+Son 10 ilin tədqiqatları  
+Outline hazırla.
+</div>
+
+### Sual 8
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Mixed methods research design nədir? Necə tətbiq edilir?**
+
+Topic: Flipped classroom effectiveness  
+Quantitative + qualitative  
+Tam metodologiya yaz.
+</div>
+
+### Sual 9
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Research proposal hazırla.**
+
+Title: "Impact of AI Tools on Student Writing Skills"  
+Includes: Introduction, Literature Review, Methodology, Timeline
+</div>
+
+### Sual 10
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Meta-analysis nədir və necə aparılır?**
+
+Topic: Technology integration in education  
+50 published study  
+Effect size hesablama, forest plot, publication bias
+</div>
+
+---
+
+# 💻 R CODE AGENT
+
+<div class="category-badge">R Shiny</div>
+<div class="category-badge">Data Manipulation</div>
+<div class="category-badge">Visualization</div>
+
+## Suallar {.tabset}
+
+### Sual 1
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**R Shiny app necə yaradılır? Simple dashboard qur.**
+
+Features:
+
+- Data seçimi (mtcars, iris)
+- Sətir sayı input
+- Table output
+</div>
+
+### Sual 2
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**dplyr ilə data filtering necə olur?**
+
+Data: `mtcars`  
+Filter: mpg > 20 AND cyl == 4  
+Kod ver.
+</div>
+
+### Sual 3
+<div class="question-box">
+<span class="difficulty beginner">Asan</span>
+
+**ggplot2 ilə scatter plot yarat.**
+
+Data: `mtcars`  
+X: wt, Y: mpg  
+Color by cyl, add regression line
+</div>
+
+### Sual 4
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Excel faylı R-ə necə import edilir?**
+
+File: `student_data.xlsx`  
+Sheets: Demographics, Scores, Attendance  
+Hər birini oxu və birləşdir.
+</div>
+
+### Sual 5
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Data manipulation: filter, select, mutate, summarize.**
+
+Data: 500 şagird  
+Tapşırıq: 
+
+1. Filter: Math score > 70
+2. Select: Name, Math, Science  
+3. Mutate: Average = (Math + Science)/2
+4. Summarize: Mean, SD by Gender
+</div>
+
+### Sual 6
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**plotly ilə interactive chart yarat.**
+
+Data: Aylıq test balları (12 ay)  
+Chart: Line chart, interactive tooltips  
+Multiple students overlay
+</div>
+
+### Sual 7
+<div class="question-box">
+<span class="difficulty intermediate">Orta</span>
+
+**Shiny app-də reactive expressions necə işləyir?**
+
+App: Data seçimi → filtering → summary → plot  
+Hər element reactive olmalı  
+Kod və izah.
+</div>
+
+### Sual 8
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Dashboard yarat: Student Performance Tracker**
+
+Features:
+
+- Multiple tabs
+- File upload
+- Interactive charts
+- Downloadable report
+- User authentication
+
+Tam kod.
+</div>
+
+### Sual 9
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**PostgreSQL database-ə connect ol, data çək, analysis et.**
+
+Database: `school_db`  
+Tables: students, scores, courses  
+Task: Join, analyze, visualize
+</div>
+
+### Sual 10
+<div class="question-box">
+<span class="difficulty advanced">Çətin</span>
+
+**Shiny app deploy et (shinyapps.io).**
+
+App: IRT Analysis Dashboard  
+Features: File upload, model selection, results download  
+Deployment guide və troubleshooting.
+</div>
+
+---
+
+# 🤖 SIMPLE ECHO AGENT
+
+<div class="category-badge">Test</div>
+<div class="category-badge">Debugging</div>
+
+## Suallar {.tabset}
+
+### Sual 1
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Salam, necəsən?**
+
+System testi
+</div>
+
+### Sual 2
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Agent işləyir?**
+
+Connection test
+</div>
+
+### Sual 3
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Bu gün hava necədir?**
+
+Response format test
+</div>
+
+### Sual 4
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**1 + 1 = ?**
+
+Basic calculation
+</div>
+
+### Sual 5
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Azərbaycan dilində cavab verə bilirsən?**
+
+Language test
+</div>
+
+### Sual 6
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Uzun cavab ver (100+ söz)**
+
+Length test
+</div>
+
+### Sual 7
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Kod yazaraq cavab ver**
+
+Code formatting test
+</div>
+
+### Sual 8
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Special characters: @#$%^&*()**
+
+Character encoding test
+</div>
+
+### Sual 9
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Cədvəl formatında cavab ver**
+
+Table formatting test
+</div>
+
+### Sual 10
+<div class="question-box">
+<span class="difficulty beginner">Test</span>
+
+**Bu mesajı əks etdir**
+
+Echo functionality test
+</div>
+
+---
+
+# 📚 ƏLAVƏ RESURLAR
+
+## Agent İstifadə Strategiyaları
+
+:::{.tip}
+**💡 Best Practice:**
+
+1. **Başlamadan əvvəl:** Düzgün agenti seçin
+2. **Sual verərkən:** Kontekst və nümunə verin  
+3. **Cavabı alandan sonra:** Anlamadığınız yeri soruşun
+4. **Kod alarsanız:** Test edin, işləməsə debug edin
+:::
+
+## Çətinlik Səviyyələri
+
+| Səviyyə | İzah | Agent Bilməlidir |
+|---------|------|------------------|
+| <span class="beginner">Asan</span> | Əsas konseptlər | Terminologiya, basic examples |
+| <span class="intermediate">Orta</span> | Praktik tətbiq | Kod yazma, analiz |
+| <span class="advanced">Çətin</span> | Complex problemlər | Advanced metodlar, optimization |
+
+## Sual Vermə Templatei
+```markdown
+**Agent:** [Testology/IRT/Statistics/Research/R Code]
+
+**Kontekst:** [Proyekt/vəziyyət təsviri]
+
+**Məqsəd:** [Nə əldə etmək istəyirsiniz]
+
+**Data:** [Əgər varsa, data xüsusiyyətləri]
+
+**Sual:** [Konkret sualınız]
+
+**Gözləntilər:** [Kod? İzah? Nümunə?]
+```
+
+---
+
+# 🎯 NƏTİCƏ
+
+:::{.note}
+**Bu 60 sual sizə kömək edəcək:**
+
+✓ Agent-lərin imkanlarını öyrənməyə  
+✓ Real problemləri həll etməyə  
+✓ Peşəkar analizlər aparmağa  
+✓ Tədqiqat keyfiyyətini artırmağa
+:::
+
+:::{.warning}
+**Xatırlatma:**
+
+Agent cavabları **öyrənmək üçün başlanğıcdır**.  
+Mühüm qərarlar üçün:
+
+- Nəticələri yoxlayın
+- Digər mənbələrlə müqayisə edin  
+- Ekspert rəyi alın
+:::
+
+---
+
+<div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px; margin-top: 50px;">
+
+## 🚀 İNDİ TƏCRÜBƏYƏ BAŞLAYIN!
+
+**EDU-INSIGHT AI v5.0 - TAB 15: AI Agents**
+
+Agent seçin → Sual yazın → Öyrənin!
+
+---
+
+*© 2025 Tariyel Talibov | Azərbaycan Respublikası Təhsil İnstitutu*
+
+</div>
+

@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents - Tam Təlimat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.4em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .header .version {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: 600;
+        }
+        
+        .nav-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .agent-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .agent-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+        
+        .agent-icon {
+            font-size: 4em;
+            margin-right: 20px;
+        }
+        
+        .agent-title {
+            flex: 1;
+        }
+        
+        .agent-title h2 {
+            font-size: 2.2em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .agent-title .file-path {
+            color: #888;
+            font-family: 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        
+        .section {
+            margin: 30px 0;
+        }
+        
+        .section h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            position: relative;
+            font-size: 0.95em;
+        }
+        
+        .code-block .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .code-block .code-title {
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+        
+        .copy-btn.copied {
+            background: #10b981;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .info-box.warning {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left-color: #f59e0b;
+        }
+        
+        .info-box.success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-left-color: #10b981;
+        }
+        
+        .info-box h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .workflow-diagram {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        
+        .workflow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .workflow-step {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .workflow-step-number {
+            background: white;
+            color: #667eea;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin: 0 auto 15px;
+        }
+        
+        .workflow-arrow {
+            font-size: 2em;
+            opacity: 0.6;
+        }
+        
+        .example-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .example-tab {
+            padding: 12px 24px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .example-tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .example-tab.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .example-content {
+            display: none;
+        }
+        
+        .example-content.active {
+            display: block;
+        }
+        
+        .file-tree {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        
+        .file-tree .folder {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .file-tree .file {
+            color: #666;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .command-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .command-list li {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .command-list code {
+            background: #e0e0e0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Monaco', monospace;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .agent-header { flex-direction: column; text-align: center; }
+            .workflow-steps { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🤖 AI AGENTS ECOSYSTEM</h1>
+        <p class="subtitle">Tam Avtomatlaşdırılmış Kod İdarəetmə Sistemi</p>
+        <span class="version">v2.0</span>
+        <div style="margin-top: 20px; color: #888;">
+            EDU-INSIGHT AI | Tariyel Talibov | ARTI
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" onclick="showMainTab(0)">🏠 Ümumi Baxış</div>
+        <div class="nav-tab" onclick="showMainTab(1)">🗂️ Struktur</div>
+        <div class="nav-tab" onclick="showMainTab(2)">🔧 Utility Agents</div>
+        <div class="nav-tab" onclick="showMainTab(3)">🚀 Deployer Agents</div>
+        <div class="nav-tab" onclick="showMainTab(4)">🎯 Master Agent</div>
+        <div class="nav-tab" onclick="showMainTab(5)">💡 Nümunələr</div>
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <div class="tab-content active" id="tab0">
+        <div class="agent-section">
+            <h2 style="color: #667eea; margin-bottom: 20px;">🎯 Nə üçün AI Agents?</h2>
+            
+            <p style="font-size: 1.1em; color: #555; margin-bottom: 30px;">
+                AI Agents Ecosystem sizin R Shiny tətbiqinizi tam avtomatik idarə edir. 
+                Siz yalnız tapşırıq verirsiniz, agentlər isə kodu analiz edir, xətaları düzəldir, 
+                hesabatlar yaradır, database-i optimize edir və daha çoxunu həyata keçirir.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Xüsusi Agent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Avtomatik Funksiya</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Avtomatlaşdırma</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">İşləyən Sistem</div>
+                </div>
+            </div>
+
+            <div class="workflow-diagram">
+                <h3 style="text-align: center; margin-bottom: 10px;">🔄 İş Prosesi</h3>
+                <p style="text-align: center; opacity: 0.9;">Bir komanda ilə tam avtomatik idarəetmə</p>
+                
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">1</div>
+                        <div>Tapşırıq<br>Verin</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">2</div>
+                        <div>Agent<br>İşə Düşür</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">3</div>
+                        <div>Analiz &<br>Düzəliş</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">4</div>
+                        <div>Hesabat<br>Yaradır</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">5</div>
+                        <div>Nəticə<br>Hazırdır!</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>⚡ Əsas İmkanlar</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🔍 Kod Analizi</h4>
+                        <p>2755+ sətir kodu dəqiqələr ərzində analiz edir, xətaları tapır</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔧 Avtomatik Düzəliş</h4>
+                        <p>Tapılan xətaları avtomatik düzəldir və backup yaradır</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📊 Hesabat Yaratma</h4>
+                        <p>HTML/PDF formatda professional hesabatlar generasiya edir</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💾 Database İdarəsi</h4>
+                        <p>Avtomatik backup, optimize və health check</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📈 Performance Monitor</h4>
+                        <p>CPU, memory, load time ölçümü</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📋 Log Analizi</h4>
+                        <p>INFO, WARNING, ERROR loglarını təhlil edir</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⏰ Scheduled Tasks</h4>
+                        <p>Günlük, həftəlik, aylıq avtomatik tapşırıqlar</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🐙 GitHub Integration</h4>
+                        <p>README, .gitignore, deployment faylları yaradır</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box success">
+                <h4>✅ Test Nəticələri</h4>
+                <ul>
+                    <li>✅ Database Agent: 19 table, 2.81 MB - Integrity OK</li>
+                    <li>✅ Performance Agent: 78.6 MB memory, 47 packages</li>
+                    <li>✅ Code Analyzer: 2755 lines, 2 issues found</li>
+                    <li>✅ Log Agent: INFO, WARNING, ERROR tracking</li>
+                    <li>✅ Report Generator: HTML reports created</li>
+                    <li>✅ Master Agent v2.0: Full workflow operational</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: STRUCTURE -->
+    <div class="tab-content" id="tab1">
+        <div class="agent-section">
+            <div class="agent-header">
+                <div class="agent-icon">📁</div>
+                <div class="agent-title">
+                    <h2>Qovluq Strukturu</h2>
+                    <p class="file-path">~/Desktop/edu-insight-ai/R/agents/</p>
+                </div>
+            </div>
+
+            <div class="file-tree">
+R/agents/<br>
+├── <span class="folder">📂 analyzers/</span>          # Kod analizi agentləri<br>
+│   ├── <span class="file">code_analyzer.R</span>     # Əsas kod analizi<br>
+│   └── <span class="file">...</span><br>
+├── <span class="folder">📂 fixers/</span>             # Avtomatik düzəliş agentləri<br>
+│   ├── <span class="file">auto_fixer.R</span>        # Xəta düzəlişi<br>
+│   └── <span class="file">...</span><br>
+├── <span class="folder">📂 reporters/</span>          # Hesabat generatorları<br>
+│   ├── <span class="file">report_generator.R</span>  # HTML/PDF hesabatlar<br>
+│   ├── <span class="file">email_reporter.R</span>    # Email göndərmə<br>
+│   └── <span class="file">...</span><br>
+├── <span class="folder">📂 utils/</span>              # Yardımçı agentlər<br>
+│   ├── <span class="file">database_agent.R</span>    # 💾 Database idarəsi<br>
+│   ├── <span class="file">performance_agent.R</span> # ⚡ Performance monitor<br>
+│   ├── <span class="file">log_agent.R</span>         # 📋 Log analizi<br>
+│   └── <span class="file">scheduler_agent.R</span>   # ⏰ Task scheduling<br>
+├── <span class="folder">📂 deployers/</span>          # Deployment agentləri<br>
+│   ├── <span class="file">github_agent.R</span>      # 🐙 GitHub integration<br>
+│   └── <span class="file">docker_agent.R</span>      # 🐳 Docker (gələcək)<br>
+├── <span class="folder">📂 tests/</span>              # Test skriptləri<br>
+├── <span class="folder">📂 scripts/</span>            # Scheduled job skriptləri<br>
+└── <span class="file">master_agent_v2.R</span>        # 🎯 Master orchestrator
+            </div>
+
+            <div class="section">
+                <h3>📊 Statistika</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">Terminal</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+cd ~/Desktop/edu-insight-ai
+
+# Struktur göstər
+tree R/agents -L 2
+
+# Ölçü yoxla
+du -sh R/agents/*
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>ℹ️ Qeyd</h4>
+                <p>Hər agent öz qovluğunda təşkil olunub və müstəqil işləyə bilir. 
+                Master Agent isə hamısını koordinasiya edir.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: UTILITY AGENTS -->
+    <div class="tab-content" id="tab2">
+        
+        <!-- DATABASE AGENT -->
+        <div class="agent-section">
+            <div class="agent-header">
+                <div class="agent-icon">💾</div>
+                <div class="agent-title">
+                    <h2>Database Agent</h2>
+                    <p class="file-path">R/agents/utils/database_agent.R</p>
+                </div>
+            </div>
+
+            <p style="color: #666; margin-bottom: 30px;">
+                Database-in avtomatik idarəsi, backup yaratma, optimize etmə və health check.
+            </p>
+
+            <div class="section">
+                <h3>🎯 Funksiyalar</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>backup_database()</h4>
+                        <p>Database-dən timestamp ilə backup yaradır</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>check_database_health()</h4>
+                        <p>Integrity check, table sayı, ölçü yoxlaması</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>optimize_database()</h4>
+                        <p>VACUUM və ANALYZE ilə optimallaşdırma</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>clean_old_data()</h4>
+                        <p>Köhnə dataları təmizləyir (90+ gün)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>💻 İstifadə</h3>
+                
+                <div class="example-tabs">
+                    <div class="example-tab active" onclick="showExample('db', 0)">Backup</div>
+                    <div class="example-tab" onclick="showExample('db', 1)">Health Check</div>
+                    <div class="example-tab" onclick="showExample('db', 2)">Optimize</div>
+                </div>
+
+                <div class="example-content active" id="db-example-0">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">Backup yaratmaq</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/utils/database_agent.R")
+
+# Backup yarat
+result <- backup_database()
+
+# Nəticə
+# ✅ Backup created!
+# 📄 File: backups/edu_insight_20251205_172129.db
+# 📊 Size: 2.81 MB
+                    </div>
+                </div>
+
+                <div class="example-content" id="db-example-1">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">Health check</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/utils/database_agent.R")
+
+# Health check
+health <- check_database_health()
+
+cat("Tables:", health$table_count, "\n")
+cat("Size:", health$size_mb, "MB\n")
+cat("Integrity:", ifelse(health$integrity, "OK", "FAILED"), "\n")
+                    </div>
+                </div>
+
+                <div class="example-content" id="db-example-2">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">Optimize</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/utils/database_agent.R")
+
+# Database optimize et
+optimize_database()
+
+# ⚡ Optimizing database...
+# ✅ Optimization complete!
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box success">
+                <h4>✅ Test Nəticəsi</h4>
+                <p>19 tables, 2.81 MB, Integrity: OK</p>
+            </div>
+        </div>
+
+        <!-- PERFORMANCE AGENT -->
+        <div class="agent-section">
+            <div class="agent-header">
+                <div class="agent-icon">⚡</div>
+                <div class="agent-title">
+                    <h2>Performance Agent</h2>
+                    <p class="file-path">R/agents/utils/performance_agent.R</p>
+                </div>
+            </div>
+
+            <p style="color: #666; margin-bottom: 30px;">
+                Tətbiqin performansını monitor edir: memory, CPU, load time.
+            </p>
+
+            <div class="section">
+                <h3>🎯 Funksiyalar</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>monitor_performance()</h4>
+                        <p>R memory, loaded packages sayı</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>benchmark_app_load()</h4>
+                        <p>App yükləmə vaxtını ölçür</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>generate_performance_report()</h4>
+                        <p>HTML performans hesabatı yaradır</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Performance monitoring</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+source("R/agents/utils/performance_agent.R")
+
+# Monitor et (10 saniyə)
+metrics <- monitor_performance(10)
+
+# Nəticə
+# R Memory: 78.6 MB
+# Loaded packages: 47
+            </div>
+
+            <div class="info-box success">
+                <h4>✅ Test Nəticəsi</h4>
+                <p>Memory: 78.6 MB | Packages: 47 | Load time: 0.98 sec</p>
+            </div>
+        </div>
+
+        <!-- LOG AGENT -->
+        <div class="agent-section">
+            <div class="agent-header">
+                <div class="agent-icon">📋</div>
+                <div class="agent-title">
+                    <h2>Log Agent</h2>
+                    <p class="file-path">R/agents/utils/log_agent.R</p>
+                </div>
+            </div>
+
+            <p style="color: #666; margin-bottom: 30px;">
+                Log yazma, təhlil və idarəetmə sistemi.
+            </p>
+
+            <div class="section">
+                <h3>🎯 Funksiyalar</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>write_log()</h4>
+                        <p>INFO, WARNING, ERROR logları yazır</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>analyze_logs()</h4>
+                        <p>Log fayllarını təhlil edir, statistika verir</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>clean_old_logs()</h4>
+                        <p>Köhnə log fayllarını silir (30+ gün)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Log istifadəsi</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+source("R/agents/utils/log_agent.R")
+
+# Log yaz
+write_log("App started successfully", "INFO")
+write_log("Database connection slow", "WARNING")
+write_log("Critical error occurred", "ERROR")
+
+# Təhlil et
+analysis <- analyze_logs()
+
+# Nəticə:
+# ✅ Analysis complete!
+# INFO: 2
+# WARNING: 1
+# ERROR: 1
+            </div>
+
+            <div class="info-box">
+                <h4>📍 Log Fayl Yeri</h4>
+                <code>logs/app_2025-12-05.log</code>
+            </div>
+        </div>
+
+        <!-- SCHEDULER AGENT -->
+        <div class="agent-section">
+            <div class="agent-header">
+                <div class="agent-icon">⏰</div>
+                <div class="agent-title">
+                    <h2>Scheduler Agent</h2>
+                    <p class="file-path">R/agents/utils/scheduler_agent.R</p>
+                </div>
+            </div>
+
+            <p style="color: #666; margin-bottom: 30px;">
+                Avtomatik tapşırıqların planlaşdırılması (cron job).
+            </p>
+
+            <div class="section">
+                <h3>📋 Hazır Scheduled Tasks</h3>
+                
+                <ul class="command-list">
+                    <li>
+                        <strong>📅 Daily Backup</strong><br>
+                        <code>0 2 * * *</code> - Hər gün saat 02:00-da database backup
+                    </li>
+                    <li>
+                        <strong>📊 Weekly Report</strong><br>
+                        <code>0 9 * * 1</code> - Hər bazar ertəsi saat 09:00-da həftəlik hesabat
+                    </li>
+                    <li>
+                        <strong>🧹 Monthly Cleanup</strong><br>
+                        <code>0 3 1 * *</code> - Hər ayın 1-də saat 03:00-da təmizləmə
+                    </li>
+                </ul>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Cron job setup (macOS)</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+# 1. Crontab-ı aç
+crontab -e
+
+# 2. Bu sətri əlavə et (günlük backup)
+0 2 * * * cd ~/Desktop/edu-insight-ai && Rscript R/agents/scripts/backup_job.R
+
+# 3. Yadda saxla və çıx
+# :wq (vim-də)
+            </div>
+
+            <div class="info-box warning">
+                <h4>⚠️ Qeyd</h4>
+                <p>macOS-da cron jobs manual setup lazımdır. 
+                Windows-da Task Scheduler istifadə edin.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: DEPLOYER AGENTS -->
+    <div class="tab-content" id="tab3">
+        
+        <!-- GITHUB AGENT -->
+        <div class="agent-section">
+            <div class="agent-header">
+                <div class="agent-icon">🐙</div>
+                <div class="agent-title">
+                    <h2>GitHub Agent</h2>
+                    <p class="file-path">R/agents/deployers/github_agent.R</p>
+                </div>
+            </div>
+
+            <p style="color: #666; margin-bottom: 30px;">
+                GitHub repository idarəsi və deployment avtomatlaşdırması.
+            </p>
+
+            <div class="section">
+                <h3>🎯 Funksiyalar</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>generate_readme()</h4>
+                        <p>Professional README.md yaradır</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>create_github_repo()</h4>
+                        <p>GitHub API ilə yeni repo yaradır</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>push_to_github()</h4>
+                        <p>Local kodu GitHub-a push edir</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>deploy_to_github()</h4>
+                        <p>Full deployment (README + repo + push)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>💻 İstifadə</h3>
+
+                <div class="example-tabs">
+                    <div class="example-tab active" onclick="showExample('gh', 0)">README</div>
+                    <div class="example-tab" onclick="showExample('gh', 1)">Create Repo</div>
+                    <div class="example-tab" onclick="showExample('gh', 2)">Full Deploy</div>
+                </div>
+
+                <div class="example-content active" id="gh-example-0">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">README yaratmaq</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/deployers/github_agent.R")
+
+# README yarat
+generate_readme(
+  project_name = "EDU-INSIGHT AI v5.0",
+  description = "Full Ecosystem for Educational Management"
+)
+
+# ✅ README.md created!
+                    </div>
+                </div>
+
+                <div class="example-content" id="gh-example-1">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">GitHub repo yaratmaq</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/deployers/github_agent.R")
+
+# .Renviron-da GITHUB_TOKEN olmalıdır
+# Repo yarat
+result <- create_github_repo(
+  repo_name = "edu-insight-ai-v5",
+  description = "AI-powered educational system",
+  private = FALSE
+)
+
+# Nəticə
+# ✅ Repository created!
+# 🌐 URL: https://github.com/username/edu-insight-ai-v5
+                    </div>
+                </div>
+
+                <div class="example-content" id="gh-example-2">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">Full deployment</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/deployers/github_agent.R")
+
+# Tam deployment (README + repo + push)
+result <- deploy_to_github(
+  repo_name = "edu-insight-ai-v5",
+  description = "EDU-INSIGHT AI v5.0",
+  private = FALSE
+)
+
+# Avtomatik:
+# 1. README.md yaradır
+# 2. GitHub-da repo yaradır
+# 3. Git init + commit + push
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box warning">
+                <h4>⚙️ Setup Lazımdır</h4>
+                <p><strong>.Renviron</strong> faylında <code>GITHUB_TOKEN</code> olmalıdır:</p>
+                <div class="code-block" style="margin-top: 10px;">
+                    <div class="code-header">
+                        <span class="code-title">.Renviron</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+GITHUB_TOKEN=your_personal_access_token_here
+                </div>
+                <p style="margin-top: 10px;">
+                    Token yaratmaq: <a href="https://github.com/settings/tokens" target="_blank" style="color: #667eea;">GitHub Settings → Tokens</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 5: MASTER AGENT -->
+    <div class="tab-content" id="tab4">
+        <div class="agent-section">
+            <div class="agent-header">
+                <div class="agent-icon">🎯</div>
+                <div class="agent-title">
+                    <h2>Master Agent v2.0</h2>
+                    <p class="file-path">R/agents/master_agent_v2.R</p>
+                </div>
+            </div>
+
+            <p style="font-size: 1.1em; color: #555; margin-bottom: 30px;">
+                Bütün agentləri koordinasiya edən əsas orkestrator. 
+                Bir komanda ilə tam workflow-u idarə edir.
+            </p>
+
+            <div class="workflow-diagram">
+                <h3 style="text-align: center; margin-bottom: 30px;">🔄 Master Agent Workflow</h3>
+                
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">1</div>
+                        <div><strong>Maintenance</strong><br>Backup + Health</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">2</div>
+                        <div><strong>Analysis</strong><br>Code Check</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">3</div>
+                        <div><strong>Fix</strong><br>Auto Repair</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">4</div>
+                        <div><strong>Monitor</strong><br>Performance</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-step-number">5</div>
+                        <div><strong>Report</strong><br>Generate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>🎯 Əsas Funksiyalar</h3>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>master_agent_v2("full")</h4>
+                        <p>TAM workflow: maintenance + analyze + fix + report</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>quick_analyze()</h4>
+                        <p>Yalnız kod analizi</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>quick_fix()</h4>
+                        <p>Yalnız xəta düzəlişi</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>quick_report()</h4>
+                        <p>Yalnız hesabat generasiyası</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>quick_maintenance()</h4>
+                        <p>Backup + optimize + log cleanup</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>ai_assistant("tapşırıq")</h4>
+                        <p>Təbii dildə komanda</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>💻 İstifadə Nümunələri</h3>
+
+                <div class="example-tabs">
+                    <div class="example-tab active" onclick="showExample('master', 0)">Full Workflow</div>
+                    <div class="example-tab" onclick="showExample('master', 1)">Quick Commands</div>
+                    <div class="example-tab" onclick="showExample('master', 2)">AI Assistant</div>
+                </div>
+
+                <div class="example-content active" id="master-example-0">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">Tam avtomatik workflow</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/master_agent_v2.R")
+
+# TAM WORKFLOW - Hər şeyi avtomatik edir
+master_agent_v2("full")
+
+# Nəticə:
+# ╔═══════════════════════════════════╗
+# ║   MASTER AGENT v2.0 STARTED   ║
+# ╚═══════════════════════════════════╝
+#
+# STEP 1: System Maintenance
+# ✅ Backup created
+# ✅ Health check passed
+#
+# STEP 2: Code Analysis
+# ✅ 2755 lines analyzed
+#
+# STEP 3: Auto-Fix
+# ✅ Issues fixed
+#
+# STEP 4: Performance Check
+# ✅ Memory: 78.6 MB
+#
+# STEP 5: Generate Report
+# ✅ Report created
+#
+# ╔═══════════════════════════════════╗
+# ║      ✅ TASK COMPLETED        ║
+# ╚═══════════════════════════════════╝
+                    </div>
+                </div>
+
+                <div class="example-content" id="master-example-1">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">Quick commands</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/master_agent_v2.R")
+
+# Sadə komandalar
+quick_analyze()      # Yalnız analiz
+quick_fix()          # Yalnız düzəliş
+quick_report()       # Yalnız hesabat
+quick_maintenance()  # Yalnız maintenance
+
+# Və ya spesifik task
+master_agent_v2("analyze")     # Analiz
+master_agent_v2("fix")         # Fix
+master_agent_v2("report")      # Report
+master_agent_v2("maintenance") # Maintenance
+master_agent_v2("github")      # GitHub
+                    </div>
+                </div>
+
+                <div class="example-content" id="master-example-2">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-title">AI Assistant - Təbii dil</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                        </div>
+source("R/agents/master_agent_v2.R")
+
+# Azərbaycan dilində
+ai_assistant("Hər şeyi et")
+ai_assistant("Kodu analiz et")
+ai_assistant("Xətaları düzəlt")
+ai_assistant("Hesabat hazırla")
+ai_assistant("Backup yarat")
+
+# İngiliscə də işləyir
+ai_assistant("Do everything")
+ai_assistant("Analyze code")
+ai_assistant("Fix errors")
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box success">
+                <h4>✅ Test Edilmiş və İşləyir</h4>
+                <p>Master Agent v2.0 full ecosystem test-dən uğurla keçdi:</p>
+                <ul>
+                    <li>✅ 19 database tables check</li>
+                    <li>✅ 2.81 MB backup created</li>
+                    <li>✅ 2755 lines analyzed</li>
+                    <li>✅ 2 issues fixed</li>
+                    <li>✅ HTML report generated</li>
+                    <li>✅ Performance monitored</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 6: EXAMPLES -->
+    <div class="tab-content" id="tab5">
+        <div class="agent-section">
+            <h2 style="color: #667eea; margin-bottom: 30px;">💡 Praktik İstifadə Nümunələri</h2>
+
+            <!-- SCENARIO 1 -->
+            <div class="section">
+                <h3>📌 Ssenari 1: Günlük Maintenance</h3>
+                <p style="color: #666; margin-bottom: 15px;">
+                    Hər gün səhər database backup, health check və log təmizləməsi:
+                </p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">Terminal / RStudio</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+cd ~/Desktop/edu-insight-ai
+
+# Terminaldan
+Rscript -e "source('R/agents/master_agent_v2.R'); quick_maintenance()"
+
+# Və ya RStudio Console-da
+source("R/agents/master_agent_v2.R")
+quick_maintenance()
+                </div>
+            </div>
+
+            <!-- SCENARIO 2 -->
+            <div class="section">
+                <h3>📌 Ssenari 2: Kod Dəyişiklikdən Sonra</h3>
+                <p style="color: #666; margin-bottom: 15px;">
+                    app.R-da dəyişiklik etdikdən sonra avtomatik analiz və test:
+                </p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">RStudio</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+source("R/agents/master_agent_v2.R")
+
+# Kodu analiz et
+quick_analyze()
+
+# Xətalar varsa düzəlt
+quick_fix()
+
+# Performans test et
+source("R/agents/utils/performance_agent.R")
+benchmark_app_load("app.R")
+                </div>
+            </div>
+
+            <!-- SCENARIO 3 -->
+            <div class="section">
+                <h3>📌 Ssenari 3: Test Nəticələri Hesabatı</h3>
+                <p style="color: #666; margin-bottom: 15px;">
+                    İmtahan keçirildikdən sonra avtomatik HTML hesabat:
+                </p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">RStudio</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+source("R/agents/reporters/report_generator.R")
+
+# Test hesabatı yarat
+report <- generate_test_report(
+  test_name = "Riyaziyyat Final İmtahanı",
+  test_date = Sys.Date(),
+  output_format = "html"
+)
+
+# Açmaq
+system(paste("open", report$file))
+                </div>
+            </div>
+
+            <!-- SCENARIO 4 -->
+            <div class="section">
+                <h3>📌 Ssenari 4: GitHub-a Deployment</h3>
+                <p style="color: #666; margin-bottom: 15px;">
+                    Proyekti GitHub-a yükləmək:
+                </p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">RStudio</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+source("R/agents/deployers/github_agent.R")
+
+# 1. README yarat
+generate_readme()
+
+# 2. Full deployment (GITHUB_TOKEN lazımdır)
+deploy_to_github(
+  repo_name = "edu-insight-ai-v5",
+  description = "AI-powered educational system",
+  private = FALSE
+)
+                </div>
+            </div>
+
+            <!-- SCENARIO 5 -->
+            <div class="section">
+                <h3>📌 Ssenari 5: Full Avtomatik Workflow</h3>
+                <p style="color: #666; margin-bottom: 15px;">
+                    Bir komanda ilə tam sistem yoxlanışı:
+                </p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-title">Terminal / RStudio</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                    </div>
+# Terminal
+cd ~/Desktop/edu-insight-ai
+Rscript -e "source('R/agents/master_agent_v2.R'); master_agent_v2('full')"
+
+# Və ya RStudio-da
+source("R/agents/master_agent_v2.R")
+master_agent_v2("full")
+
+# Və ya təbii dillə
+ai_assistant("Hər şeyi yoxla və hesabat hazırla")
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>💡 Tövsiyə</h4>
+                <p>
+                    Hər gün işə başlayanda <code>quick_maintenance()</code> işlədin ki, 
+                    sistem sağlam olsun. Kod dəyişiklikdən sonra <code>quick_analyze()</code> 
+                    və <code>quick_fix()</code> istifadə edin.
+                </p>
+            </div>
+        </div>
+
+        <!-- QUICK REFERENCE -->
+        <div class="agent-section">
+            <h2 style="color: #667eea; margin-bottom: 30px;">⚡ Tez Əlçatan Komandalar</h2>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Ən çox istifadə edilən komandalar</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+                </div>
+cd ~/Desktop/edu-insight-ai
+
+# Load all agents
+source("R/agents/master_agent_v2.R")
+
+# ═══════════════════════════════════════
+# HƏR GÜN
+# ═══════════════════════════════════════
+quick_maintenance()     # Backup + Health + Logs
+
+# ═══════════════════════════════════════
+# KOD DƏYİŞİKLİKDƏN SONRA
+# ═══════════════════════════════════════
+quick_analyze()         # Analiz
+quick_fix()             # Düzəliş
+
+# ═══════════════════════════════════════
+# TEST NƏTICƏLƏRI
+# ═══════════════════════════════════════
+quick_report()          # HTML hesabat
+
+# ═══════════════════════════════════════
+# TAM WORKFLOW
+# ═══════════════════════════════════════
+master_agent_v2("full") # Hər şey
+
+# ═══════════════════════════════════════
+# TƏBİİ DİL
+# ═══════════════════════════════════════
+ai_assistant("Hər şeyi et")
+ai_assistant("Kodu yoxla")
+ai_assistant("Backup yarat")
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="agent-section" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <h2 style="color: white; margin-bottom: 20px;">🎉 Hazırsınız!</h2>
+        <p style="font-size: 1.2em; margin-bottom: 30px;">
+            İndi tam avtomatlaşdırılmış AI Agent sisteminiz var!
+        </p>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin: 20px 0;">
+            <h3 style="color: white; margin-bottom: 15px;">📊 Sistem Statistikası</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; text-align: center;">
+                <div>
+                    <div style="font-size: 2.5em; font-weight: bold;">8</div>
+                    <div style="opacity: 0.9;">Agents</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5em; font-weight: bold;">15+</div>
+                    <div style="opacity: 0.9;">Functions</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5em; font-weight: bold;">100%</div>
+                    <div style="opacity: 0.9;">Automated</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5em; font-weight: bold;">✅</div>
+                    <div style="opacity: 0.9;">Tested</div>
+                </div>
+            </div>
+        </div>
+
+        <p style="opacity: 0.9; margin-top: 30px;">
+            EDU-INSIGHT AI v5.0 | © 2025 Tariyel Talibov | ARTI<br>
+            <a href="https://ttariyel.tech" style="color: white;">ttariyel.tech</a>
+        </p>
+    </div>
+</div>
+
+<script>
+// Tab switching
+function showMainTab(index) {
+    const tabs = document.querySelectorAll('.nav-tab');
+    const contents = document.querySelectorAll('.tab-content');
+    
+    tabs.forEach((tab, i) => {
+        if (i === index) {
+            tab.classList.add('active');
+            contents[i].classList.add('active');
+        } else {
+            tab.classList.remove('active');
+            contents[i].classList.remove('active');
+        }
+    });
+}
+
+// Example tabs
+function showExample(category, index) {
+    const tabs = document.querySelectorAll('.example-tab');
+    const contents = document.querySelectorAll('.example-content');
+    
+    // Find matching category
+    const categoryTabs = Array.from(tabs).filter(tab => 
+        tab.parentElement.parentElement.querySelector(`#${category}-example-${index}`)
+    );
+    
+    const categoryContents = Array.from(contents).filter(content => 
+        content.id && content.id.startsWith(category)
+    );
+    
+    categoryTabs.forEach((tab, i) => {
+        if (i === index) {
+            tab.classList.add('active');
+        } else {
+            tab.classList.remove('active');
+        }
+    });
+    
+    categoryContents.forEach((content, i) => {
+        if (i === index) {
+            content.classList.add('active');
+        } else {
+            content.classList.remove('active');
+        }
+    });
+}
+
+// Copy code
+function copyCode(btn) {
+    const block = btn.closest('.code-block');
+    const code = block.textContent
+        .replace('Köçür', '')
+        .replace('Köçürüldü!', '')
+        .replace(/Terminal|RStudio|Backup yaratmaq|Health check|Optimize|Performance monitoring|Log istifadəsi|Cron job setup \(macOS\)|README yaratmaq|GitHub repo yaratmaq|Full deployment|\.Renviron|Tam avtomatik workflow|Quick commands|AI Assistant - Təbii dil|Terminal \/ RStudio|Ən çox istifadə edilən komandalar/g, '')
+        .trim();
+    
+    navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = '✅ Köçürüldü!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+            btn.textContent = 'Köçür';
+            btn.classList.remove('copied');
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>

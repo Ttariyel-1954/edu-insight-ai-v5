@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents Sistemi - İstifadə Təlimatı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .toc li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        
+        .toc a:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin: 50px 0 20px 0;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin: 40px 0 15px 0;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 1.4em;
+            margin: 30px 0 10px 0;
+        }
+        
+        p {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+        
+        .agent-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 6px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .agent-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .agent-icon {
+            font-size: 2em;
+        }
+        
+        .checklist {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .checklist li {
+            margin: 10px 0;
+            list-style: none;
+            padding-left: 35px;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+        }
+        
+        .example-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .example-box h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #d63384;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+        
+        pre code {
+            background: transparent;
+            color: #f8f8f2;
+            padding: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 1.05em;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .warning-box {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .warning-box h4 {
+            color: #c62828;
+            margin-top: 0;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .success-box h4 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .info-box h4 {
+            color: #1565c0;
+            margin-top: 0;
+        }
+        
+        .footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .badge-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .badge-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .badge-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .header {
+                background: #667eea;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            pre {
+                page-break-inside: avoid;
+            }
+            
+            .agent-card {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI AGENTS SİSTEMİ</h1>
+            <p>İstifadə Təlimatı - EDU-INSIGHT AI v5.0</p>
+        </div>
+        
+        <div class="content">
+            <!-- İÇİNDƏKİLƏR -->
+            <div class="toc">
+                <h2>📋 İçindəkilər</h2>
+                <ul>
+                    <li><a href="#overview">1. Agent Sisteminin Ümumi Baxışı</a></li>
+                    <li><a href="#agents">2. Hər Agent Haqqında Detallı Məlumat</a></li>
+                    <li><a href="#examples">3. Praktik İstifadə Nümunələri</a></li>
+                    <li><a href="#best-practices">4. Best Practices</a></li>
+                    <li><a href="#troubleshooting">5. Troubleshooting</a></li>
+                </ul>
+            </div>
+
+            <!-- BÖLMƏ 1 -->
+            <section id="overview">
+                <h2>1. AGENT SİSTEMİNİN ÜMUMİ BAXIŞI</h2>
+                
+                <h3>🎯 Agent Sistemi Nədir?</h3>
+                <p>Agent sistemi <strong>6 ixtisaslaşmış AI köməkçisindən</strong> ibarətdir. Hər agent konkret sahədə ekspert kimi işləyir və sizə o sahədə professional kömək göstərir.</p>
+                
+                <h3>🗂️ Mövcud Agentlər</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Agent</th>
+                            <th>İxtisas</th>
+                            <th>İstifadə Sahəsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🎓 <strong>Testology Agent</strong></td>
+                            <td>Testologiya və Psixometriya</td>
+                            <td>Test hazırlama, sual analizi</td>
+                        </tr>
+                        <tr>
+                            <td>📊 <strong>IRT Agent</strong></td>
+                            <td>Item Response Theory</td>
+                            <td>IRT modelləri, parametr analizi</td>
+                        </tr>
+                        <tr>
+                            <td>📈 <strong>Statistics Agent</strong></td>
+                            <td>Statistika və Data Analysis</td>
+                            <td>R kodları, statistik testlər</td>
+                        </tr>
+                        <tr>
+                            <td>🔬 <strong>Research Agent</strong></td>
+                            <td>Tədqiqat Metodologiyası</td>
+                            <td>Research design, metodologiya</td>
+                        </tr>
+                        <tr>
+                            <td>💻 <strong>R Code Agent</strong></td>
+                            <td>R Proqramlaşdırma</td>
+                            <td>Shiny, dplyr, ggplot2</td>
+                        </tr>
+                        <tr>
+                            <td>🤖 <strong>Simple Echo</strong></td>
+                            <td>Ümumi Test</td>
+                            <td>Test və debugging üçün</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- BÖLMƏ 2 -->
+            <section id="agents">
+                <h2>2. HƏR AGENT HAQQINDA DETALLI MƏLUMAT</h2>
+                
+                <!-- TESTOLOGY AGENT -->
+                <div class="agent-card">
+                    <h3><span class="agent-icon">🎓</span> TESTOLOGY AGENT</h3>
+                    <p><strong>İxtisas:</strong> Testologiya və Psixometriya</p>
+                    
+                    <h4>Cavab verə bildiyi suallar:</h4>
+                    
+                    <div class="checklist">
+                        <h4>✅ Test Hazırlama:</h4>
+                        <ul>
+                            <li>"Riyaziyyat fənni üçün 30 suallıq test necə hazırlamalıyam?"</li>
+                            <li>"Multiple choice suallar hazırlayarkən nələrə diqqət etməliyəm?"</li>
+                            <li>"Test spesifikasiyası (blueprint) nədir və necə hazırlanır?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>✅ Sual Analizi:</h4>
+                        <ul>
+                            <li>"Bu sualın düzgün və səhv cavab variantları necə olmalıdır?"</li>
+                            <li>"Sualın çətinlik səviyyəsini necə təyin edim?"</li>
+                            <li>"Distractorlar (yanlış variantlar) necə hazırlanmalıdır?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>✅ Reliability və Validity:</h4>
+                        <ul>
+                            <li>"Cronbach Alpha nədir və necə hesablanır?"</li>
+                            <li>"Test validity-ni necə yoxlamalıyam?"</li>
+                            <li>"KR-20 və KR-21 nə vaxt istifadə olunur?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>📝 Nümunə Dialoq:</h4>
+                        <p><strong>Siz:</strong> "30 suallıq fizika testi üçün spesifikasiya necə hazırlamalıyam?"</p>
+                        
+                        <p><strong>Agent:</strong></p>
+                        <pre><code>Test spesifikasiyası hazırlayarkən aşağıdakı addımları izləyin:
+
+1. MÖHTƏVİYYAT ANALİZİ
+   - Fizika müfredatını mövzulara bölün
+   - Hər mövzunun çəkisini təyin edin
+   - 30 sualı mövzulara görə paylaşın
+
+2. BİLİK SƏVİYYƏLƏRİ (Bloom Taxonomiyası)
+   - Bilik (20% - 6 sual)
+   - Anlama (30% - 9 sual)
+   - Tətbiq (30% - 9 sual)
+   - Analiz (20% - 6 sual)
+
+3. ÇƏTINLIK PAYLANMASI
+   - Asan: 30% (9 sual)
+   - Orta: 50% (15 sual)
+   - Çətin: 20% (6 sual)</code></pre>
+                    </div>
+                </div>
+
+                <!-- IRT AGENT -->
+                <div class="agent-card">
+                    <h3><span class="agent-icon">📊</span> IRT AGENT</h3>
+                    <p><strong>İxtisas:</strong> Item Response Theory (IRT)</p>
+                    
+                    <div class="checklist">
+                        <h4>✅ IRT Modelləri:</h4>
+                        <ul>
+                            <li>"1PL, 2PL və 3PL modellərinin fərqi nədir?"</li>
+                            <li>"Graded Response Model (GRM) nə vaxt istifadə olunur?"</li>
+                            <li>"Nominal Response Model hansı hallarda daha uyğundur?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>✅ Parametrlər:</h4>
+                        <ul>
+                            <li>"Item difficulty (b) parametri necə interpretasiya olunur?"</li>
+                            <li>"Discrimination (a) parametri nə deməkdir?"</li>
+                            <li>"Guessing (c) parametri nə vaxt əlavə edilir?"</li>
+                            <li>"Theta (θ) nə deməkdir və necə hesablanır?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>📝 Nümunə Kod:</h4>
+                        <pre><code># ADDIM 1: Data hazırlığı
+library(mirt)
+
+# Data: Hər sətir şagird, hər sütun sual (0/1)
+data <- read.csv("test_data.csv")
+
+# ADDIM 2: 2PL model qurma
+model_2pl <- mirt(data = data,
+                  model = 1,              # Bir ölçülü model
+                  itemtype = "2PL",       # 2 parametrli model
+                  SE = TRUE,              # Standard error hesabla
+                  verbose = FALSE)
+
+# ADDIM 3: Nəticələrə baxış
+coef(model_2pl, simplify = TRUE)
+
+# ADDIM 4: Item parametrləri
+params <- coef(model_2pl, IRTpars = TRUE, simplify = TRUE)
+print(params$items)
+
+# a parametri = discrimination
+# b parametri = difficulty</code></pre>
+                    </div>
+                </div>
+
+                <!-- STATISTICS AGENT -->
+                <div class="agent-card">
+                    <h3><span class="agent-icon">📈</span> STATISTICS AGENT</h3>
+                    <p><strong>İxtisas:</strong> Statistika və Data Analysis</p>
+                    
+                    <div class="checklist">
+                        <h4>✅ Descriptive Statistics:</h4>
+                        <ul>
+                            <li>"Mean, median, mode fərqləri nədir?"</li>
+                            <li>"Standard deviation necə interpretasiya olunur?"</li>
+                            <li>"Outlier-ləri necə müəyyən edim?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>✅ Inferential Statistics:</h4>
+                        <ul>
+                            <li>"t-test nə vaxt istifadə olunur?"</li>
+                            <li>"ANOVA və t-test arasında fərq nədir?"</li>
+                            <li>"Chi-square testi hansı hallarda tətbiq edilir?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>📝 Nümunə: t-test</h4>
+                        <pre><code># ADDIM 1: Data yoxlama
+# Normal paylanma yoxlaması
+shapiro.test(group1)
+shapiro.test(group2)
+
+# ADDIM 2: Variance bərabərliyini yoxla
+var.test(group1, group2)
+
+# ADDIM 3: t-test
+# Əgər variances bərabərdirsə:
+t.test(group1, group2, var.equal = TRUE)
+
+# Əgər variances fərqlidirsə (Welch t-test):
+t.test(group1, group2, var.equal = FALSE)
+
+# ADDIM 4: Nəticəni interpretasiya
+# p-value < 0.05 → statistik cəhətdən fərq var</code></pre>
+                    </div>
+                </div>
+
+                <!-- RESEARCH AGENT -->
+                <div class="agent-card">
+                    <h3><span class="agent-icon">🔬</span> RESEARCH AGENT</h3>
+                    <p><strong>İxtisas:</strong> Tədqiqat Metodologiyası</p>
+                    
+                    <div class="checklist">
+                        <h4>✅ Research Design:</h4>
+                        <ul>
+                            <li>"Eksperimental tədqiqat necə dizayn edilir?"</li>
+                            <li>"Quasi-experimental və experimental fərqi nədir?"</li>
+                            <li>"Case study metodologiyası necə işləyir?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>✅ Sampling:</h4>
+                        <ul>
+                            <li>"Random sampling nədir?"</li>
+                            <li>"Sample size necə hesablanır?"</li>
+                            <li>"Stratified sampling nə vaxt istifadə olunur?"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- R CODE AGENT -->
+                <div class="agent-card">
+                    <h3><span class="agent-icon">💻</span> R CODE AGENT</h3>
+                    <p><strong>İxtisas:</strong> R Proqramlaşdırma</p>
+                    
+                    <div class="checklist">
+                        <h4>✅ R Shiny:</h4>
+                        <ul>
+                            <li>"Shiny app necə yaradılır?"</li>
+                            <li>"Reactive expressions necə işləyir?"</li>
+                            <li>"UI və server necə bağlanır?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>✅ Data Manipulation:</h4>
+                        <ul>
+                            <li>"dplyr ilə data filtering necə olur?"</li>
+                            <li>"tidyr ilə data reshape etmək"</li>
+                            <li>"join operations necə işləyir?"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>📝 Nümunə: Simple Shiny App</h4>
+                        <pre><code>library(shiny)
+library(bslib)
+
+# UI dizayn
+ui <- page_sidebar(
+  title = "My Dashboard",
+  sidebar = sidebar(
+    selectInput("dataset", "Datanı seç:",
+                choices = c("mtcars", "iris")),
+    numericInput("rows", "Neçə sətir:", value = 10)
+  ),
+  card(
+    card_header("Data Preview"),
+    tableOutput("data_table")
+  )
+)
+
+# Server logic
+server <- function(input, output, session) {
+  dataset <- reactive({
+    get(input$dataset)
+  })
+  
+  output$data_table <- renderTable({
+    head(dataset(), input$rows)
+  })
+}
+
+shinyApp(ui = ui, server = server)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLMƏ 3 -->
+            <section id="examples">
+                <h2>3. PRAKTİK İSTİFADƏ NÜMUNƏLƏRİ</h2>
+                
+                <h3>📚 Ssenari 1: Test Hazırlama Prosesi</h3>
+                
+                <div class="info-box">
+                    <h4>Vəziyyət</h4>
+                    <p>Riyaziyyat üzrə 40 suallıq test hazırlamalısınız.</p>
+                </div>
+                
+                <h4>Agent İstifadə Ardıcıllığı:</h4>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Addım</th>
+                            <th>Agent</th>
+                            <th>Sual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>🎓 Testology</td>
+                            <td>"40 suallıq riyaziyyat testi üçün blueprint hazırlamalıyam"</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>🎓 Testology</td>
+                            <td>"Cəbr mövzusunda orta çətinlikdə sual nümunəsi ver"</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>📈 Statistics</td>
+                            <td>"50 şagirdə pilot test tətbiq etdim. Data-nı R-də necə analiz edim?"</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>📊 IRT</td>
+                            <td>"Pilot test datası üçün 2PL model qur"</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>🎓 Testology</td>
+                            <td>"a parametri 0.3-dən az olan sualları necə düzəldim?"</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>📊 Ssenari 2: Tədqiqat Layihəsi</h3>
+                
+                <div class="info-box">
+                    <h4>Vəziyyət</h4>
+                    <p>"Onlayn təhsilin effektivliyi" mövzusunda tədqiqat.</p>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Addım</th>
+                            <th>Agent</th>
+                            <th>Məqsəd</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>🔬 Research</td>
+                            <td>Research design</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>🔬 Research</td>
+                            <td>Sampling strategiyası</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>💻 R Code</td>
+                            <td>Data collection tool</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>📈 Statistics</td>
+                            <td>Data analysis</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>📈 Statistics</td>
+                            <td>Visualization</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>🔬 Research</td>
+                            <td>Academic writing</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- BÖLMƏ 4 -->
+            <section id="best-practices">
+                <h2>4. BEST PRACTICES</h2>
+                
+                <h3>✅ Effektiv Sual Vermə Strategiyaları</h3>
+                
+                <h4>1. DƏQİQ OLUN</h4>
+                
+                <div class="warning-box">
+                    <h4>❌ Pis Nümunə:</h4>
+                    <p>"Test necə hazırlanır?"</p>
+                </div>
+                
+                <div class="success-box">
+                    <h4>✅ Yaxşı Nümunə:</h4>
+                    <p>"40 suallıq fizika testi üçün blueprint hazırlamalıyam. Mövzular: mexanika, elektrik, optika. Necə paylaşım?"</p>
+                </div>
+                
+                <h4>2. KONTEKST VERİN</h4>
+                
+                <div class="warning-box">
+                    <h4>❌ Pis:</h4>
+                    <p>"Bu kod niyə işləmir?"</p>
+                </div>
+                
+                <div class="success-box">
+                    <h4>✅ Yaxşı:</h4>
+                    <p>"mirt paketi ilə 2PL model qururam. 500 şagird, 30 sual. Bu xətanı alıram: [xəta mesajı]. Necə düzəldim?"</p>
+                </div>
+                
+                <h4>3. MƏRHƏLƏ-MƏRHƏLƏ GEDİN</h4>
+                
+                <div class="warning-box">
+                    <h4>❌ Pis:</h4>
+                    <p>"Test hazırla, analiz et, hesabat yaz"</p>
+                </div>
+                
+                <div class="success-box">
+                    <h4>✅ Yaxşı:</h4>
+                    <ul>
+                        <li>İlk: "Test spesifikasiyası necə olmalı?"</li>
+                        <li>Sonra: "Sual nümunəsi ver"</li>
+                        <li>Sonra: "Analiz kodu yaz"</li>
+                    </ul>
+                </div>
+                
+                <h3>🎯 Hansı Agent, Hansı Vəziyyətdə?</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vəziyyət</th>
+                            <th>Agent</th>
+                            <th>Nümunə Sual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Test blueprint</td>
+                            <td>🎓 Testology</td>
+                            <td>"40 sual üçün mövzu paylanması"</td>
+                        </tr>
+                        <tr>
+                            <td>Sual yazma</td>
+                            <td>🎓 Testology</td>
+                            <td>"Orta çətinlikdə sual nümunəsi"</td>
+                        </tr>
+                        <tr>
+                            <td>IRT analizi</td>
+                            <td>📊 IRT</td>
+                            <td>"2PL model necə qurulum?"</td>
+                        </tr>
+                        <tr>
+                            <td>t-test</td>
+                            <td>📈 Statistics</td>
+                            <td>"İki qrupun fərqini test et"</td>
+                        </tr>
+                        <tr>
+                            <td>Shiny app</td>
+                            <td>💻 R Code</td>
+                            <td>"Dashboard necə yaradım?"</td>
+                        </tr>
+                        <tr>
+                            <td>Research design</td>
+                            <td>🔬 Research</td>
+                            <td>"Sampling necə edim?"</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>💡 Pro Tips</h3>
+                
+                <div class="info-box">
+                    <h4>TİP 1: Agent-ləri Birləşdirin</h4>
+                    <p>Complex task varsa, bir neçə agentdən istifadə edin:</p>
+                    <ol>
+                        <li>Research Agent → Research design</li>
+                        <li>Testology Agent → Test hazırlama</li>
+                        <li>Statistics Agent → Data analysis</li>
+                        <li>R Code Agent → Kod yazma</li>
+                        <li>Research Agent → Report yazma</li>
+                    </ol>
+                </div>
+                
+                <div class="info-box">
+                    <h4>TİP 2: İterative Yanaşma</h4>
+                    <p>Agent cavabını anlamadınızsa:</p>
+                    <ol>
+                        <li>İlk sual: "IRT nədir?"</li>
+                        <li>Cavabdan sonra: "2PL və 3PL fərqi nədir?"</li>
+                        <li>Daha da dərinləş: "a parametri necə interpretasiya olunur?"</li>
+                    </ol>
+                </div>
+                
+                <div class="info-box">
+                    <h4>TİP 3: Kod Testləri</h4>
+                    <p>Agent kod verəndə:</p>
+                    <ol>
+                        <li>Kodu copy-paste edin</li>
+                        <li>İşləməsə, xəta mesajını agentə göndərin</li>
+                        <li>Agent debug edəcək</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- BÖLMƏ 5 -->
+            <section id="troubleshooting">
+                <h2>5. TROUBLESHOOTING</h2>
+                
+                <h3>❌ Problem: "Agent yüklənməyib"</h3>
+                
+                <div class="warning-box">
+                    <h4>Həll:</h4>
+                    <pre><code>cd ~/Desktop/edu-insight-ai
+ls R/agents/</code></pre>
+                    <p>Əgər fayllar yoxdursa, yenidən yaradın.</p>
+                </div>
+                
+                <h3>❌ Problem: Agent cavab vermir</h3>
+                
+                <div class="warning-box">
+                    <h4>Səbəblər:</h4>
+                    <ul>
+                        <li><strong>Input boşdur</strong> → Sual yazın</li>
+                        <li><strong>Agent seçilməyib</strong> → Dropdown-dan seçin</li>
+                        <li><strong>API key yoxdur</strong> → <code>.Renviron</code> yoxlayın</li>
+                    </ul>
+                    
+                    <h4>Həll:</h4>
+                    <pre><code># API key yoxla
+cat ~/.Renviron | grep ANTHROPIC_API_KEY</code></pre>
+                </div>
+                
+                <h3>❌ Problem: "Echo mode" çıxır</h3>
+                
+                <div class="info-box">
+                    <h4>Bu normaldır!</h4>
+                    <p>API key olmadan agent test modunda işləyir.</p>
+                    <p>Real cavab almaq üçün:</p>
+                    <ul>
+                        <li>Claude API key lazımdır</li>
+                        <li>və ya GPT API key</li>
+                    </ul>
+                </div>
+                
+                <h3>❌ Problem: Agent uzun cavab verir</h3>
+                
+                <div class="success-box">
+                    <h4>Həll: Sualı daha dəqiq verin</h4>
+                    <p><strong>Pis:</strong> "Test haqqında hər şeyi izah et"</p>
+                    <p><strong>Yaxşı:</strong> "30 suallıq test üçün mövzu paylanması cədvəli ver"</p>
+                </div>
+            </section>
+
+            <!-- NƏTİCƏ -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px; text-align: center; border-radius: 15px; margin-top: 50px;">
+                <h2 style="color: white; border: none; padding: 0; margin: 0 0 20px 0;">🎯 NƏTİCƏ</h2>
+                <p style="font-size: 1.3em; line-height: 1.8;">
+                    Agent sistemi <strong>sizin şəxsi AI komandanızdır</strong>. Hər agent öz sahəsində ekspertdir və sizə 24/7 kömək göstərir.
+                </p>
+                
+                <div style="background: rgba(255,255,255,0.2); padding: 30px; border-radius: 10px; margin-top: 30px;">
+                    <h3 style="color: white;">İstifadə Formulası:</h3>
+                    <ol style="text-align: left; max-width: 600px; margin: 20px auto; font-size: 1.1em;">
+                        <li>Probleminizi müəyyən edin</li>
+                        <li>Düzgün agenti seçin</li>
+                        <li>Dəqiq sual verin</li>
+                        <li>Cavabı tətbiq edin</li>
+                        <li>Lazım olarsa, yenidən soruşun</li>
+                    </ol>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <p style="font-size: 1.2em; margin: 0;"><strong>Unutmayın:</strong></p>
+                    <ul style="list-style: none; padding: 0; margin-top: 15px;">
+                        <li style="margin: 10px 0;">✓ Agent-lər <strong>öyrənmək üçün</strong> də istifadə oluna bilər</li>
+                        <li style="margin: 10px 0;">✓ <strong>Hər hansı sual</strong> verib öyrənə bilərsiniz</li>
+                        <li style="margin: 10px 0;">✓ <strong>İterative</strong> yanaşma daha yaxşı nəticə verir</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 40px; font-size: 2em;">
+                    🚀 <strong>İndi TAB 15-ə gedin və agent-ləri sınayın!</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p style="font-size: 1.2em; margin-bottom: 10px;">EDU-INSIGHT AI v5.0 - AI Agents Sistemi</p>
+            <p>© 2025 Tariyel Talibov | Azərbaycan Respublikası Təhsil İnstitutu</p>
+            <p style="margin-top: 20px; opacity: 0.8;">Made with ❤️ in Azerbaijan</p>
+        </div>
+    </div>
+</body>
+</html>

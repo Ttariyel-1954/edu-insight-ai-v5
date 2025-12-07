@@ -1,0 +1,828 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={EDU-INSIGHT AI v5.0 - AI Agent Test Sualları},
+  pdfauthor={Tariyel Talibov},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{EDU-INSIGHT AI v5.0 - AI Agent Test Sualları}
+\author{Tariyel Talibov}
+\date{2025-12-07}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{🎯 AI Agent Test Sualları}\label{ai-agent-test-suallarux131}
+
+Bu sənəd EDU-INSIGHT AI v5.0 sistemindəki 6 AI agent üçün test
+suallarını ehtiva edir. Hər agent üçün 20 sual hazırlanmışdır ki,
+agentin müxtəlif aspektlərini test etsin.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1️⃣ TESTOLOGY AGENT}\label{testology-agent}
+
+\textbf{Funksionallıq:} Test nəzəriyyəsi, test tərtibatı, psixometriya,
+sual analizi
+
+\subsection{Test Sualları:}\label{test-suallarux131}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# TESTOLOGY AGENT {-} 20 }\AlertTok{TEST}\CommentTok{ SUALI}
+
+\CommentTok{\# Əsas nəzəriyyə}
+\StringTok{"1. Classical Test Theory (CTT) nədir və hansı komponentlərdən ibarətdir?"}
+\StringTok{"2. Test validliyi və etibarlılığı arasındakı fərq nədir?"}
+\StringTok{"3. Cronbach Alpha əmsalı nəyi ölçür və necə interpretasiya olunur?"}
+\StringTok{"4. Test{-}retest reliability nədir və necə hesablanır?"}
+\StringTok{"5. Parallel forms reliability metodunu izah edin"}
+
+\CommentTok{\# Test tərtibatı}
+\StringTok{"6. 30 suallıq riyaziyyat testi üçün blueprint tərtib et"}
+\StringTok{"7. Test spesifikasiya cədvəli nədir və necə hazırlanır?"}
+\StringTok{"8. Çətinlik və diferensiyasiya indekslərini izah et"}
+\StringTok{"9. Distractorların effektivliyini necə qiymətləndirmək olar?"}
+\StringTok{"10. Multiple choice suallarında cavab variantlarının optimal sayı neçədir?"}
+
+\CommentTok{\# Psixometriya}
+\StringTok{"11. KR{-}20 və KR{-}21 formullarını izah edin və onlar arasındakı fərqi göstərin"}
+\StringTok{"12. Split{-}half reliability metodunu və Spearman{-}Brown düzəlişini izah et"}
+\StringTok{"13. Ferguson deltası nədir və necə hesablanır?"}
+\StringTok{"14. Item discrimination index 0.3{-}dən aşağı olduqda nə etməliyik?"}
+\StringTok{"15. Test uzunluğunun reliability{-}ə təsirini izah edin"}
+
+\CommentTok{\# Praktik tətbiqlər}
+\StringTok{"16. 50 iştirakçılı pilot test datasını analiz et və hesabat hazırla"}
+\StringTok{"17. Əgər testin Cronbach Alpha{-}sı 0.65{-}dirsə, necə yaxşılaşdırmaq olar?"}
+\StringTok{"18. Distractor analizi apararaq zəif sualları müəyyənləşdir"}
+\StringTok{"19. Test normaları necə yaradılır? Z{-}score və T{-}score arasındakı fərq"}
+\StringTok{"20. 5 ballıq Likert şkalası üçün test dizaynı hazırla"}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Sualların kopyası:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Classical Test Theory (CTT) nədir və hansı komponentlərdən ibarətdir?
+\item
+  Test validliyi və etibarlılığı arasındakı fərq nədir?
+\item
+  Cronbach Alpha əmsalı nəyi ölçür və necə interpretasiya olunur?
+\item
+  Test-retest reliability nədir və necə hesablanır?
+\item
+  Parallel forms reliability metodunu izah edin
+\item
+  30 suallıq riyaziyyat testi üçün blueprint tərtib et
+\item
+  Test spesifikasiya cədvəli nədir və necə hazırlanır?
+\item
+  Çətinlik və diferensiyasiya indekslərini izah et
+\item
+  Distractorların effektivliyini necə qiymətləndirmək olar?
+\item
+  Multiple choice suallarında cavab variantlarının optimal sayı neçədir?
+\item
+  KR-20 və KR-21 formullarını izah edin və onlar arasındakı fərqi
+  göstərin
+\item
+  Split-half reliability metodunu və Spearman-Brown düzəlişini izah et
+\item
+  Ferguson deltası nədir və necə hesablanır?
+\item
+  Item discrimination index 0.3-dən aşağı olduqda nə etməliyik?
+\item
+  Test uzunluğunun reliability-ə təsirini izah edin
+\item
+  50 iştirakçılı pilot test datasını analiz et və hesabat hazırla
+\item
+  Əgər testin Cronbach Alpha-sı 0.65-dirsə, necə yaxşılaşdırmaq olar?
+\item
+  Distractor analizi apararaq zəif sualları müəyyənləşdir
+\item
+  Test normaları necə yaradılır? Z-score və T-score arasındakı fərq
+\item
+  5 ballıq Likert şkalası üçün test dizaynı hazırla
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2️⃣ IRT AGENT}\label{irt-agent}
+
+\textbf{Funksionallıq:} Item Response Theory, Rasch model, CAT, IRT
+parametrləri
+
+\subsection{Test Sualları:}\label{test-suallarux131-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# IRT AGENT {-} 20 }\AlertTok{TEST}\CommentTok{ SUALI}
+
+\CommentTok{\# IRT əsasları}
+\StringTok{"1. Item Response Theory{-}nin Classical Test Theory{-}dən üstünlükləri nələrdir?"}
+\StringTok{"2. 1PL, 2PL və 3PL modellərini müqayisə edin"}
+\StringTok{"3. Rasch modelinin xüsusi xüsusiyyətləri nələrdir?"}
+\StringTok{"4. Item Characteristic Curve (ICC) nədir və necə interpretasiya olunur?"}
+\StringTok{"5. Test Information Function (TIF) nəyi göstərir?"}
+
+\CommentTok{\# Parametrlər}
+\StringTok{"6. Item difficulty (b) parametrini izah edin və tipik dəyər intervalı"}
+\StringTok{"7. Item discrimination (a) parametrinin təsirini göstər"}
+\StringTok{"8. Guessing parametri (c) nə zaman istifadə olunur?"}
+\StringTok{"9. Theta (θ) parametrini necə hesablamaq olar?"}
+\StringTok{"10. Maximum Likelihood Estimation (MLE) metodunu izah et"}
+
+\CommentTok{\# Praktik tətbiqlər}
+\StringTok{"11. 30 suallı test üçün IRT analizi apar və parametrləri hesabla"}
+\StringTok{"12. Item fit statistikalarını (infit, outfit) necə interpretasiya etmək olar?"}
+\StringTok{"13. Wright Map nədir və necə istifadə olunur?"}
+\StringTok{"14. Differential Item Functioning (DIF) nədir və necə aşkar edilir?"}
+\StringTok{"15. IRT{-}əsaslı test ekvivalentliyi necə həyata keçirilir?"}
+
+\CommentTok{\# Qabaqcıl mövzular}
+\StringTok{"16. Computer Adaptive Testing (CAT) alqoritmini izah et"}
+\StringTok{"17. Item bank kalibrasyonu necə aparılır?"}
+\StringTok{"18. Multidimensional IRT modellərini izah edin"}
+\StringTok{"19. IRT{-}də missing data problemi necə həll olunur?"}
+\StringTok{"20. Rasch model üçün sample size tələbləri nələrdir?"}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Sualların kopyası:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Item Response Theory-nin Classical Test Theory-dən üstünlükləri
+  nələrdir?
+\item
+  1PL, 2PL və 3PL modellərini müqayisə edin
+\item
+  Rasch modelinin xüsusi xüsusiyyətləri nələrdir?
+\item
+  Item Characteristic Curve (ICC) nədir və necə interpretasiya olunur?
+\item
+  Test Information Function (TIF) nəyi göstərir?
+\item
+  Item difficulty (b) parametrini izah edin və tipik dəyər intervalı
+\item
+  Item discrimination (a) parametrinin təsirini göstər
+\item
+  Guessing parametri (c) nə zaman istifadə olunur?
+\item
+  Theta (θ) parametrini necə hesablamaq olar?
+\item
+  Maximum Likelihood Estimation (MLE) metodunu izah et
+\item
+  30 suallı test üçün IRT analizi apar və parametrləri hesabla
+\item
+  Item fit statistikalarını (infit, outfit) necə interpretasiya etmək
+  olar?
+\item
+  Wright Map nədir və necə istifadə olunur?
+\item
+  Differential Item Functioning (DIF) nədir və necə aşkar edilir?
+\item
+  IRT-əsaslı test ekvivalentliyi necə həyata keçirilir?
+\item
+  Computer Adaptive Testing (CAT) alqoritmini izah et
+\item
+  Item bank kalibrasyonu necə aparılır?
+\item
+  Multidimensional IRT modellərini izah edin
+\item
+  IRT-də missing data problemi necə həll olunur?
+\item
+  Rasch model üçün sample size tələbləri nələrdir?
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3️⃣ STATS AGENT}\label{stats-agent}
+
+\textbf{Funksionallıq:} Statistik analiz, R kodları, data analizi,
+vizualizasiya
+
+\subsection{Test Sualları:}\label{test-suallarux131-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# STATS AGENT {-} 20 }\AlertTok{TEST}\CommentTok{ SUALI}
+
+\CommentTok{\# Təsviri statistika}
+\StringTok{"1. Mean, median və mode arasındakı fərqləri izah et və hansı hallarda hansını istifadə etmək lazımdır?"}
+\StringTok{"2. Standard deviation və variance arasındakı əlaqəni göstər"}
+\StringTok{"3. Skewness və kurtosis nədir? Normal paylanmadan kənara çıxmanı necə göstərir?"}
+\StringTok{"4. Quartile, percentile və z{-}score konsepsiyalarını izah et"}
+\StringTok{"5. Box plot necə interpretasiya olunur və outlier{-}ləri necə aşkar edir?"}
+
+\CommentTok{\# İnferensial statistika}
+\StringTok{"6. t{-}test və ANOVA arasındakı fərq nədir? Hər birinin istifadə şərtləri"}
+\StringTok{"7. Parametric və non{-}parametric testlər arasındakı fərq"}
+\StringTok{"8. Chi{-}square test nə üçün istifadə olunur və necə hesablanır?"}
+\StringTok{"9. Correlation və causation arasındakı fərqi izah et"}
+\StringTok{"10. P{-}value nədir və 0.05 threshold{-}un mənası"}
+
+\CommentTok{\# Reqressiya və modelləşdirmə}
+\StringTok{"11. Linear reqressiyanın əsas fərziyyələrini sadalayın"}
+\StringTok{"12. Multiple reqressiyada multicollinearity problemi nədir?"}
+\StringTok{"13. Logistic reqressiya nə zaman istifadə olunur?"}
+\StringTok{"14. R{-}squared və adjusted R{-}squared arasındakı fərq"}
+\StringTok{"15. Residual analizi nədir və nə üçün vacibdir?"}
+
+\CommentTok{\# R praktikası}
+\StringTok{"16. 100 müşahidəli dataset yaradıb, təsviri statistika hesabla və vizualizasiya et"}
+\StringTok{"17. İki qrup arasında fərq varmı yoxlamaq üçün uyğun test seçib tətbiq et"}
+\StringTok{"18. ggplot2 ilə professional scatter plot yaradın (trend line, confidence interval)"}
+\StringTok{"19. dplyr ilə məlumatları qruplandırıb aqreqasiya funksiyaları tətbiq et"}
+\StringTok{"20. Anova test nəticələrini hesabat formatında təqdim et (tables və plots)"}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Sualların kopyası:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Mean, median və mode arasındakı fərqləri izah et və hansı hallarda
+  hansını istifadə etmək lazımdır?
+\item
+  Standard deviation və variance arasındakı əlaqəni göstər
+\item
+  Skewness və kurtosis nədir? Normal paylanmadan kənara çıxmanı necə
+  göstərir?
+\item
+  Quartile, percentile və z-score konsepsiyalarını izah et
+\item
+  Box plot necə interpretasiya olunur və outlier-ləri necə aşkar edir?
+\item
+  t-test və ANOVA arasındakı fərq nədir? Hər birinin istifadə şərtləri
+\item
+  Parametric və non-parametric testlər arasındakı fərq
+\item
+  Chi-square test nə üçün istifadə olunur və necə hesablanır?
+\item
+  Correlation və causation arasındakı fərqi izah et
+\item
+  P-value nədir və 0.05 threshold-un mənası
+\item
+  Linear reqressiyanın əsas fərziyyələrini sadalayın
+\item
+  Multiple reqressiyada multicollinearity problemi nədir?
+\item
+  Logistic reqressiya nə zaman istifadə olunur?
+\item
+  R-squared və adjusted R-squared arasındakı fərq
+\item
+  Residual analizi nədir və nə üçün vacibdir?
+\item
+  100 müşahidəli dataset yaradıb, təsviri statistika hesabla və
+  vizualizasiya et
+\item
+  İki qrup arasında fərq varmı yoxlamaq üçün uyğun test seçib tətbiq et
+\item
+  ggplot2 ilə professional scatter plot yaradın (trend line, confidence
+  interval)
+\item
+  dplyr ilə məlumatları qruplandırıb aqreqasiya funksiyaları tətbiq et
+\item
+  Anova test nəticələrini hesabat formatında təqdim et (tables və plots)
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{4️⃣ RESEARCH AGENT}\label{research-agent}
+
+\textbf{Funksionallıq:} Tədqiqat dizaynı, ədəbiyyat icmalı,
+metodologiya, məqalə yazımı
+
+\subsection{Test Sualları:}\label{test-suallarux131-3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# RESEARCH AGENT {-} 20 }\AlertTok{TEST}\CommentTok{ SUALI}
+
+\CommentTok{\# Tədqiqat dizaynı}
+\StringTok{"1. Quantitative və qualitative research arasındakı əsas fərqlər nələrdir?"}
+\StringTok{"2. Experimental, quasi{-}experimental və correlational research dizaynlarını müqayisə et"}
+\StringTok{"3. Sample size hesablamaq üçün hansı faktorlar nəzərə alınır?"}
+\StringTok{"4. Random sampling və stratified sampling arasındakı fərq"}
+\StringTok{"5. Internal və external validity konsepsiyalarını izah et"}
+
+\CommentTok{\# Ədəbiyyat icmalı}
+\StringTok{"6. Systematic literature review necə aparılır? Addımları say"}
+\StringTok{"7. PRISMA qaydasına uyğun literature review aparın"}
+\StringTok{"8. Citation management üçün hansı strategiyalar var?"}
+\StringTok{"9. Peer{-}review prosesini izah edin"}
+\StringTok{"10. Literature gap necə müəyyən edilir?"}
+
+\CommentTok{\# Metodologiya}
+\StringTok{"11. Mixed methods research nədir və nə zaman istifadə olunur?"}
+\StringTok{"12. Action research və case study fərqlərini izah et"}
+\StringTok{"13. Data collection metodlarını (survey, interview, observation) müqayisə et"}
+\StringTok{"14. Validity və reliability{-}ni necə təmin etmək olar?"}
+\StringTok{"15. Ethical considerations in educational research nələrdir?"}
+
+\CommentTok{\# Məqalə və hesabat}
+\StringTok{"16. APA 7th edition formatına uyğun məqalə strukturu yaz"}
+\StringTok{"17. Abstract necə yazılır? Əsas komponentləri say"}
+\StringTok{"18. Discussion section{-}da nələr olmalıdır?"}
+\StringTok{"19. Limitation section necə professional yazılır?"}
+\StringTok{"20. Təhsil sahəsində yeni tədqiqat mövzusu təklif et və konseptual framework hazırla"}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Sualların kopyası:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Quantitative və qualitative research arasındakı əsas fərqlər nələrdir?
+\item
+  Experimental, quasi-experimental və correlational research
+  dizaynlarını müqayisə et
+\item
+  Sample size hesablamaq üçün hansı faktorlar nəzərə alınır?
+\item
+  Random sampling və stratified sampling arasındakı fərq
+\item
+  Internal və external validity konsepsiyalarını izah et
+\item
+  Systematic literature review necə aparılır? Addımları say
+\item
+  PRISMA qaydasına uyğun literature review aparın
+\item
+  Citation management üçün hansı strategiyalar var?
+\item
+  Peer-review prosesini izah edin
+\item
+  Literature gap necə müəyyən edilir?
+\item
+  Mixed methods research nədir və nə zaman istifadə olunur?
+\item
+  Action research və case study fərqlərini izah et
+\item
+  Data collection metodlarını (survey, interview, observation) müqayisə
+  et
+\item
+  Validity və reliability-ni necə təmin etmək olar?
+\item
+  Ethical considerations in educational research nələrdir?
+\item
+  APA 7th edition formatına uyğun məqalə strukturu yaz
+\item
+  Abstract necə yazılır? Əsas komponentləri say
+\item
+  Discussion section-da nələr olmalıdır?
+\item
+  Limitation section necə professional yazılır?
+\item
+  Təhsil sahəsində yeni tədqiqat mövzusu təklif et və konseptual
+  framework hazırla
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{5️⃣ R CODE AGENT}\label{r-code-agent}
+
+\textbf{Funksionallıq:} R proqramlaşdırma, kod yazma, debugging,
+optimization
+
+\subsection{Test Sualları:}\label{test-suallarux131-4}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# R CODE AGENT {-} 20 }\AlertTok{TEST}\CommentTok{ SUALI}
+
+\CommentTok{\# Əsas proqramlaşdırma}
+\StringTok{"1. R{-}da vector, list, data frame və matrix arasındakı fərqləri izah et"}
+\StringTok{"2. apply() ailə funksiyalarını (apply, lapply, sapply, tapply) izah et və misallar ver"}
+\StringTok{"3. for loop vs vectorization: performans fərqini göstər"}
+\StringTok{"4. Function yazarkən default arguments necə təyin olunur?"}
+\StringTok{"5. R{-}da environment və scope konsepsiyalarını izah et"}
+
+\CommentTok{\# Data manipulation}
+\StringTok{"6. dplyr{-}in 5 əsas funksiyasını (filter, select, mutate, group\_by, summarize) istifadə edərək data pipeline yaz"}
+\StringTok{"7. tidyr ilə wide və long format arasında transformasiya apar"}
+\StringTok{"8. stringr paketi ilə text manipulation nümunələri ver"}
+\StringTok{"9. lubridate ilə tarix məlumatlarını işləmə strategiyaları"}
+\StringTok{"10. purrr paketi ilə functional programming nümunələri"}
+
+\CommentTok{\# Vizualizasiya}
+\StringTok{"11. ggplot2{-}nin qrammatikasını (aesthetics, geoms, scales) izah et"}
+\StringTok{"12. Faceting (facet\_wrap, facet\_grid) nədir və necə istifadə olunur?"}
+\StringTok{"13. plotly ilə interaktiv qrafik yarat"}
+\StringTok{"14. cowplot və patchwork ilə multiple plots birləşdir"}
+\StringTok{"15. Professional publication{-}ready plot necə hazırlanır?"}
+
+\CommentTok{\# Qabaqcıl mövzular}
+\StringTok{"16. Shiny app yaradarkən reactive programming prinsipləri"}
+\StringTok{"17. R paketi yaratmaq üçün əsas struktur və sənədləşdirmə"}
+\StringTok{"18. Unit testing (testthat) necə həyata keçirilir?"}
+\StringTok{"19. Parallel processing (parallel, foreach) ilə kod sürətləndirmə"}
+\StringTok{"20. SQL database ilə R{-}ı inteqrasiya et (DBI, dbplyr)"}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Sualların kopyası:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  R-da vector, list, data frame və matrix arasındakı fərqləri izah et
+\item
+  apply() ailə funksiyalarını (apply, lapply, sapply, tapply) izah et və
+  misallar ver
+\item
+  for loop vs vectorization: performans fərqini göstər
+\item
+  Function yazarkən default arguments necə təyin olunur?
+\item
+  R-da environment və scope konsepsiyalarını izah et
+\item
+  dplyr-in 5 əsas funksiyasını (filter, select, mutate, group\_by,
+  summarize) istifadə edərək data pipeline yaz
+\item
+  tidyr ilə wide və long format arasında transformasiya apar
+\item
+  stringr paketi ilə text manipulation nümunələri ver
+\item
+  lubridate ilə tarix məlumatlarını işləmə strategiyaları
+\item
+  purrr paketi ilə functional programming nümunələri
+\item
+  ggplot2-nin qrammatikasını (aesthetics, geoms, scales) izah et
+\item
+  Faceting (facet\_wrap, facet\_grid) nədir və necə istifadə olunur?
+\item
+  plotly ilə interaktiv qrafik yarat
+\item
+  cowplot və patchwork ilə multiple plots birləşdir
+\item
+  Professional publication-ready plot necə hazırlanır?
+\item
+  Shiny app yaradarkən reactive programming prinsipləri
+\item
+  R paketi yaratmaq üçün əsas struktur və sənədləşdirmə
+\item
+  Unit testing (testthat) necə həyata keçirilir?
+\item
+  Parallel processing (parallel, foreach) ilə kod sürətləndirmə
+\item
+  SQL database ilə R-ı inteqrasiya et (DBI, dbplyr)
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{6️⃣ SIMPLE AGENT}\label{simple-agent}
+
+\textbf{Funksionallıq:} Ümumi suallar, sadə izahlar, gündəlik köməklik
+
+\subsection{Test Sualları:}\label{test-suallarux131-5}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# SIMPLE AGENT {-} 20 }\AlertTok{TEST}\CommentTok{ SUALI}
+
+\CommentTok{\# Ümumi bilgilər}
+\StringTok{"1. Psixometriya nədir və nə ilə məşğul olur?"}
+\StringTok{"2. Test validliyi dedikdə nə başa düşürsən?"}
+\StringTok{"3. IRT nədir? Sadə dillə izah et"}
+\StringTok{"4. Computer Adaptive Testing necə işləyir?"}
+\StringTok{"5. Cronbach Alpha nə üçün lazımdır?"}
+
+\CommentTok{\# Təhsil sistemləri}
+\StringTok{"6. Formative və summative assessment arasındakı fərq nədir?"}
+\StringTok{"7. Bloom taksonomiyasının səviyyələrini say"}
+\StringTok{"8. Rubric nədir və necə hazırlanır?"}
+\StringTok{"9. Portfolio assessment nədir?"}
+\StringTok{"10. Standardized test nədir və hansı məqsədlə istifadə olunur?"}
+
+\CommentTok{\# R və statistika (sadə)}
+\StringTok{"11. R proqramında dataset necə yüklənir?"}
+\StringTok{"12. Histogram nə göstərir?"}
+\StringTok{"13. Correlation nə deməkdir? Sadə izah"}
+\StringTok{"14. P{-}value nədir? 5 yaşlı uşağa necə izah edərsən?"}
+\StringTok{"15. Outlier nədir və niyə önəmlidir?"}
+
+\CommentTok{\# Praktik köməklik}
+\StringTok{"16. Test keçirəndə qeyri{-}etik davranışlar hansılardır?"}
+\StringTok{"17. Online test platformalarının üstünlükləri və çatışmazlıqları"}
+\StringTok{"18. Test təhlükəsizliyini necə təmin etmək olar?"}
+\StringTok{"19. Special needs students üçün test akkomodasiyaları nələrdir?"}
+\StringTok{"20. Test anxiety{-}ni azaltmaq üçün strategiyalar təklif et"}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Sualların kopyası:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Psixometriya nədir və nə ilə məşğul olur?
+\item
+  Test validliyi dedikdə nə başa düşürsən?
+\item
+  IRT nədir? Sadə dillə izah et
+\item
+  Computer Adaptive Testing necə işləyir?
+\item
+  Cronbach Alpha nə üçün lazımdır?
+\item
+  Formative və summative assessment arasındakı fərq nədir?
+\item
+  Bloom taksonomiyasının səviyyələrini say
+\item
+  Rubric nədir və necə hazırlanır?
+\item
+  Portfolio assessment nədir?
+\item
+  Standardized test nədir və hansı məqsədlə istifadə olunur?
+\item
+  R proqramında dataset necə yüklənir?
+\item
+  Histogram nə göstərir?
+\item
+  Correlation nə deməkdir? Sadə izah
+\item
+  P-value nədir? 5 yaşlı uşağa necə izah edərsən?
+\item
+  Outlier nədir və niyə önəmlidir?
+\item
+  Test keçirəndə qeyri-etik davranışlar hansılardır?
+\item
+  Online test platformalarının üstünlükləri və çatışmazlıqları
+\item
+  Test təhlükəsizliyini necə təmin etmək olar?
+\item
+  Special needs students üçün test akkomodasiyaları nələrdir?
+\item
+  Test anxiety-ni azaltmaq üçün strategiyalar təklif et
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{📊 Test Strategiyası}\label{test-strategiyasux131}
+
+\subsection{Agent Seçimi}\label{agent-seuxe7imi}
+
+Sistem avtomatik olaraq sualı analiz edib uyğun agenti seçir:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{testology\_agent}: test, psixometriya, reliability, validity
+\item
+  \textbf{irt\_agent}: IRT, rasch, CAT, theta, difficulty
+\item
+  \textbf{stats\_agent}: statistika, analiz, correlation, regression
+\item
+  \textbf{research\_agent}: tədqiqat, methodology, literature, məqalə
+\item
+  \textbf{r\_code\_agent}: R kod, proqramlaşdırma, dplyr, ggplot2
+\item
+  \textbf{simple\_agent}: sadə suallar, ümumi izahlar
+\end{itemize}
+
+\subsection{Test Prosesi}\label{test-prosesi}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Hər agentdən 5-10 sual seçin
+\item
+  TAB 15: AI Agents-də test edin
+\item
+  Cavabları qiymətləndirin:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    ✅ Düzgün agent seçildi
+  \item
+    ✅ Cavab ətraflıdır
+  \item
+    ✅ Texniki dəqiqlik
+  \item
+    ✅ Praktik nümunələr var
+  \item
+    ✅ Formatlaşdırma professional
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Qiymətləndirmə
+Kriteriyaları}\label{qiymux259tlux259ndirmux259-kriteriyalarux131}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Kriteria & Çəki & Qeyd \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Agent routing düzgünlüyü & 20\% & Düzgün agent seçilməlidir \\
+Cavabın dəqiqliyi & 30\% & Texniki səhvlər olmamalıdır \\
+Ətraflılıq & 20\% & Kifayət qədər izahat \\
+Praktik nümunələr & 15\% & Code/misallar olmalıdır \\
+Formatlaşdırma & 15\% & Professional görünüş \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{💡 İstifadə Qaydaları}\label{istifadux259-qaydalarux131}
+
+\subsection{RMarkdown-dan HTML
+yaratmaq:}\label{rmarkdown-dan-html-yaratmaq}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# RStudio{-}da aç və Knit et}
+\NormalTok{rmarkdown}\SpecialCharTok{::}\FunctionTok{render}\NormalTok{(}\StringTok{"AI\_Agents\_Test\_Questions.Rmd"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Sualları test etmək:}\label{suallarux131-test-etmux259k}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  EDU-INSIGHT AI v5.0-ı aç
+\item
+  TAB 15: AI Agents-ə keç
+\item
+  Agent seç və sual yapışdır
+\item
+  Cavabı qiymətləndir
+\end{enumerate}
+
+\subsection{Toplu test:}\label{toplu-test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Bütün sualları fayla yaz və test et}
+\NormalTok{questions }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \StringTok{"Test validliyi nədir?"}\NormalTok{,}
+  \StringTok{"IRT parametrlərini hesabla"}\NormalTok{,}
+  \StringTok{"R{-}da t{-}test necə aparılır?"}\NormalTok{,}
+  \CommentTok{\# ... digər suallar}
+\NormalTok{)}
+
+\NormalTok{results }\OtherTok{\textless{}{-}} \FunctionTok{lapply}\NormalTok{(questions, }\ControlFlowTok{function}\NormalTok{(q) \{}
+  \CommentTok{\# Test agent response}
+\NormalTok{\})}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{📝 Qeydlər}\label{qeydlux259r}
+
+\begin{itemize}
+\tightlist
+\item
+  Hər agent üçün 20 sual = \textbf{120 sual cəmi}
+\item
+  Suallar müxtəlif çətinlik səviyyələrindədir
+\item
+  Praktik və nəzəri bilikləri əhatə edir
+\item
+  Kopyalamaq üçün rahat formatda
+\item
+  RMarkdown HTML çıxışı ilə professional görünüş
+\end{itemize}
+
+\textbf{Müəllif:} Tariyel Talibov\\
+\textbf{Tarix:} 2025-12-07\\
+\textbf{Versiya:} 1.0\\
+\textbf{Layihə:} EDU-INSIGHT AI v5.0
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\emph{Bu sənəd AI agent sisteminin keyfiyyət testləri üçün nəzərdə
+tutulmuşdur.}
+
+\end{document}

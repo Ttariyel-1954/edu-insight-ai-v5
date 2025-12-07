@@ -1,0 +1,490 @@
+cd ~/Desktop/edu-insight-ai
+
+cat > www/finance_guide.html << 'EOF'
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maliyyə İdarəetməsi - İstifadə Təlimatı</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.35);
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.95;
+            font-size: 1.1em;
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        .section h2 {
+            color: #10b981;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 2px solid #10b981;
+            padding-bottom: 10px;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #10b981;
+            border-radius: 8px;
+        }
+        .feature h3 {
+            margin-top: 0;
+            color: #059669;
+            font-size: 1.3em;
+        }
+        .step {
+            background: #d1fae5;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        .badge-new {
+            background: #10b981;
+            color: white;
+        }
+        .badge-ai {
+            background: #f59e0b;
+            color: white;
+        }
+        .badge-pro {
+            background: #667eea;
+            color: white;
+        }
+        .badge-auto {
+            background: #3b82f6;
+            color: white;
+        }
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .tip strong {
+            color: #856404;
+        }
+        .warning {
+            background: #fee;
+            border-left: 4px solid #ef4444;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .warning strong {
+            color: #991b1b;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        ul {
+            line-height: 1.8;
+        }
+        .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #10b981;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>💰 Maliyyə İdarəetməsi</h1>
+    <p>Tam Sistem - Gəlir, Xərc, Büdcə, Hesabat</p>
+</div>
+
+<div class="section">
+    <h2>🎯 Ümumi Baxış</h2>
+    <p>Bu modul şəxsi və peşəkar maliyyə idarəetməsi üçün hazırlanmışdır. Gəlir və xərclərinizi izləyin, büdcə təyin edin, maliyyə hesabatları yaradın və AI köməyi ilə xərclərinizi optimallaşdırın.</p>
+    
+    <div class="tip">
+        <strong>💡 Məsləhət:</strong> İlk dəfə istifadə edirsinizsə, bir neçə test əməliyyat əlavə edərək sistemlə tanış olun. Sonra "🔄 Yenilə" düyməsinə klikləyərək statistikaları görün.
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Diqqət:</strong> Bütün maliyyə məlumatları lokal database-də saxlanılır və şifrələnir. API açarlarınızı heç vaxt paylaşmayın!
+    </div>
+</div>
+
+<div class="section">
+    <h2>📊 Statistikalar</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Göstərici</th>
+                <th>Təsvir</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Gəlir</strong></td>
+                <td>Cari ayda əldə edilən ümumi gəlir</td>
+            </tr>
+            <tr>
+                <td><strong>Xərc</strong></td>
+                <td>Cari ayda edilən ümumi xərc</td>
+            </tr>
+            <tr>
+                <td><strong>Balans</strong></td>
+                <td>Gəlir - Xərc fərqi (müsbət = qazanc, mənfi = itki)</td>
+            </tr>
+            <tr>
+                <td><strong>Əməliyyat</strong></td>
+                <td>Cari ayda edilən əməliyyat sayı</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>✨ Əsas Funksiyalar</h2>
+    
+    <div class="feature">
+        <h3><span class="icon">➕</span>Yeni Əməliyyat</h3>
+        <p>Gəlir və ya xərc əməliyyatı əlavə edin.</p>
+        <div class="step">
+            <strong>Addım 1:</strong> Tarix seçin (default: bu gün)
+        </div>
+        <div class="step">
+            <strong>Addım 2:</strong> Məbləği daxil edin (məsələn: 50, 100, 2500)
+        </div>
+        <div class="step">
+            <strong>Addım 3:</strong> Növü seçin: <code>income</code> (gəlir) və ya <code>expense</code> (xərc)
+        </div>
+        <div class="step">
+            <strong>Addım 4:</strong> Kateqoriya seçin (Food, Transport, Bills, Salary, və s.)
+        </div>
+        <div class="step">
+            <strong>Addım 5:</strong> Açıqlama yazın (məsələn: "Market alışı", "Taksi")
+        </div>
+        <div class="step">
+            <strong>Addım 6:</strong> Valyuta və ödəniş üsulu seçin
+        </div>
+        <div class="step">
+            <strong>Addım 7:</strong> "+" düyməsinə klik edin
+        </div>
+        <div class="tip">
+            <strong>💡 Nümunə:</strong><br>
+            Məbləğ: 50 | Növ: expense | Kateqoriya: Food | Açıqlama: "Market"
+        </div>
+    </div>
+
+    <div class="feature">
+        <h3><span class="icon">💰</span>Büdcə Təyin Et <span class="badge badge-new">YENİ</span></h3>
+        <p>Hər kateqoriya üçün aylıq xərc limiti təyin edin.</p>
+        <div class="step">
+            <strong>Addım 1:</strong> Kateqoriya seçin (məsələn: Food)
+        </div>
+        <div class="step">
+            <strong>Addım 2:</strong> Aylıq limit daxil edin (məsələn: 500 AZN)
+        </div>
+        <div class="step">
+            <strong>Addım 3:</strong> "Təyin Et" düyməsinə klik edin
+        </div>
+        <div class="step">
+            <strong>Nəticə:</strong> "Büdcə vs Xərc" chart-da limitiniz və real xərcləriniz görünəcək
+        </div>
+        <div class="tip">
+            <strong>💡 Tövsiyə:</strong> Büdcəni realist təyin edin. Limitə yaxınlaşanda sistem sizi xəbərdar edəcək.
+        </div>
+    </div>
+
+    <div class="feature">
+        <h3><span class="icon">🔁</span>Təkrarlanan Ödənişlər <span class="badge badge-auto">AUTO</span></h3>
+        <p>Hər ay təkrarlanan ödənişləri qeyd edin (elektrik, internet, kirayə).</p>
+        <div class="step">
+            <strong>Addım 1:</strong> Ad yazın (məsələn: "Elektrik")
+        </div>
+        <div class="step">
+            <strong>Addım 2:</strong> Məbləğ daxil edin
+        </div>
+        <div class="step">
+            <strong>Addım 3:</strong> Kateqoriya seçin (Bills, Subscriptions, Rent, Insurance)
+        </div>
+        <div class="step">
+            <strong>Addım 4:</strong> Ayın hansı günü (1-31)
+        </div>
+        <div class="step">
+            <strong>Addım 5:</strong> "Əlavə Et" düyməsinə klik edin
+        </div>
+        <div class="tip">
+            <strong>⚡ Avtomatik:</strong> Gələcək versiyalarda sistem hər ay avtomatik əməliyyat yaradacaq.
+        </div>
+    </div>
+
+    <div class="feature">
+        <h3><span class="icon">🎯</span>Yığım Hədəfləri <span class="badge badge-new">YENİ</span></h3>
+        <p>Maliyyə hədəflərinizi təyin edin və progress izləyin.</p>
+        <div class="step">
+            <strong>Addım 1:</strong> Hədəf adı yazın (məsələn: "MacBook alışı")
+        </div>
+        <div class="step">
+            <strong>Addım 2:</strong> Hədəf məbləği (məsələn: 5000 AZN)
+        </div>
+        <div class="step">
+            <strong>Addım 3:</strong> Son tarix seçin
+        </div>
+        <div class="step">
+            <strong>Addım 4:</strong> "Əlavə Et" düyməsinə klik edin
+        </div>
+        <div class="step">
+            <strong>Progress:</strong> Hədəfə nə qədər yaxınsınız progress bar-da görünür
+        </div>
+    </div>
+
+    <div class="feature">
+        <h3><span class="icon">📊</span>Hesabat Yarat <span class="badge badge-pro">PRO</span></h3>
+        <p>Aylıq maliyyə hesabatını Excel formatında yüklə.</p>
+        <div class="step">
+            <strong>Addım 1:</strong> "📊 Hesabat" düyməsinə klik edin
+        </div>
+        <div class="step">
+            <strong>Addım 2:</strong> Sistem Excel faylı yaradacaq (cari ay)
+        </div>
+        <div class="step">
+            <strong>Addım 3:</strong> Fayl <code>data/reports/</code> qovluğunda saxlanır
+        </div>
+        <div class="step">
+            <strong>İçərik:</strong> 3 sheet - Əməliyyatlar, Xülasə, Kateqoriyalar
+        </div>
+        <div class="tip">
+            <strong>💡 İstifadə:</strong> Hesabatı mühasibata göndərmək və ya şəxsi arxiv üçün ideal.
+        </div>
+    </div>
+
+    <div class="feature">
+        <h3><span class="icon">🔮</span>Xərc Proqnozu <span class="badge badge-ai">AI</span></h3>
+        <p>Növbəti ayın xərcini son 3 ayın məlumatına əsasən proqnozlaşdır.</p>
+        <div class="step">
+            <strong>Addım 1:</strong> "🔮 Proqnoz" düyməsinə klik edin
+        </div>
+        <div class="step">
+            <strong>Addım 2:</strong> Sistem son 3 ayın ortalamasını hesablayır
+        </div>
+        <div class="step">
+            <strong>Addım 3:</strong> Proqnoz "Aylıq Xərc Proqnozu" kartında görünür
+        </div>
+        <div class="tip">
+            <strong>📈 Dəqiqlik:</strong> Minimum 3 aylıq məlumat lazımdır. Daha çox data = daha dəqiq proqnoz.
+        </div>
+    </div>
+
+    <div class="feature">
+        <h3><span class="icon">💱</span>Valyuta Çevirici</h3>
+        <p>AZN, USD, EUR arasında çevirmə.</p>
+        <div class="step">
+            <strong>Addım 1:</strong> Məbləği daxil edin
+        </div>
+        <div class="step">
+            <strong>Addım 2:</strong> From və To valyutaları seçin
+        </div>
+        <div class="step">
+            <strong>Addım 3:</strong> "Çevir" düyməsinə klik edin
+        </div>
+        <div class="step">
+            <strong>Nəticə:</strong> Real-time çevrilmiş məbləğ göstərilir
+        </div>
+        <div class="tip">
+            <strong>💡 Qeyd:</strong> Məzənnələr təqribi olaraq təyin olunub. Real bank məzənnələri fərqli ola bilər.
+        </div>
+    </div>
+
+    <div class="feature">
+        <h3><span class="icon">📋</span>Vergi Xülasəsi</h3>
+        <p>İllik gəlir və xərc əsasında vergi hesablayın.</p>
+        <div class="step">
+            <strong>Avtomatik:</strong> Sistem cari ilin məlumatlarını göstərir
+        </div>
+        <div class="step">
+            <strong>Göstərir:</strong> İllik gəlir, xərc, xalis gəlir
+        </div>
+        <div class="step">
+            <strong>Vergi:</strong> 20% faizlə təxmini vergi hesablanır
+        </div>
+        <div class="warning">
+            <strong>⚠️ Xəbərdarlıq:</strong> Bu sadələşdirilmiş hesablamadır. Real vergi üçün mühasiblə məsləhətləşin!
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>📈 Chart-lar</h2>
+    
+    <div class="feature">
+        <h3>Xərclər (Kateqoriya)</h3>
+        <p><strong>Pie Chart:</strong> Kateqoriya üzrə xərc payları</p>
+        <p>Hansı kateqoriyaya ən çox xərc etdiyinizi bir baxışda görün.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Tendensiya (Son 6 ay)</h3>
+        <p><strong>Line Chart:</strong> Aylıq xərc tendensiyaları</p>
+        <p>Xərclərinizin zamanla necə dəyişdiyini izləyin.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Büdcə vs Xərc</h3>
+        <p><strong>Bar Chart:</strong> Təyin olunmuş büdcə və real xərc müqayisəsi</p>
+        <p>Hansı kateqoriyada büdcəni aşdığınızı dərhal görün.</p>
+    </div>
+</div>
+
+<div class="section">
+    <h2>💡 Best Practices</h2>
+    
+    <ul>
+        <li><strong>Gündəlik qeyd:</strong> Hər gün əməliyyatlarınızı qeyd edin, unudaraq yığılmasın</li>
+        <li><strong>Kateqoriyalaşdırma:</strong> Düzgün kateqoriya seçin ki, təhlil dəqiq olsun</li>
+        <li><strong>Açıqlama:</strong> Qısa amma aydın açıqlama yazın (sonra axtarmaq asanlaşar)</li>
+        <li><strong>Büdcə:</strong> Realist büdcə təyin edin və hər ay yenilə</li>
+        <li><strong>Hesabat:</strong> Hər ay sonunda hesabat yaradın və arxivləşdirin</li>
+        <li><strong>Backup:</strong> Database-i vaxtaşırı backup edin</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>🔧 Texniki Məlumat</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Komponent</th>
+                <th>Texnologiya</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Database</td>
+                <td>SQLite (edu_insight.db)</td>
+            </tr>
+            <tr>
+                <td>Hesabat</td>
+                <td>Excel (openxlsx paketi)</td>
+            </tr>
+            <tr>
+                <td>Chart</td>
+                <td>Plotly (interaktiv)</td>
+            </tr>
+            <tr>
+                <td>Valyuta</td>
+                <td>Mock rates (API əlavə edilə bilər)</td>
+            </tr>
+            <tr>
+                <td>Backup</td>
+                <td>Manual və ya cron job</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>❓ Tez-tez Verilən Suallar</h2>
+    
+    <div class="feature">
+        <h3>S: Məlumatlar təhlükəsizdirmi?</h3>
+        <p><strong>C:</strong> Bəli! Bütün data lokal SQLite database-də saxlanılır və şifrələnir. Heç bir xarici serverə göndərilmir.</p>
+    </div>
+
+    <div class="feature">
+        <h3>S: Əməliyyatı necə düzəldim?</h3>
+        <p><strong>C:</strong> Hal-hazırda edit funksiyası yoxdur. Səhv əməliyyatı database-dən manual silə və düzgünü əlavə edə bilərsiniz.</p>
+    </div>
+
+    <div class="feature">
+        <h3>S: Bank hesabı ilə avtomatik sync olurmu?</h3>
+        <p><strong>C:</strong> Xeyr, hal-hazırda yoxdur. Gələcək versiyalarda bank API-ləri əlavə ediləcək.</p>
+    </div>
+
+    <div class="feature">
+        <h3>S: Hesabatı necə göndərim?</h3>
+        <p><strong>C:</strong> "Hesabat" düyməsi Excel faylı yaradır. <code>data/reports/</code> qovluğundan tapıb email və ya cloud-a yükləyə bilərsiniz.</p>
+    </div>
+
+    <div class="feature">
+        <h3>S: Keçmiş aylar üçün hesabat yarada bilərəmmi?</h3>
+        <p><strong>C:</strong> Hal-hazırda yalnız cari ay. Gələcək versiyalarda tarix seçimi əlavə ediləcək.</p>
+    </div>
+</div>
+
+<div class="section">
+    <h2>🚀 Gələcək Funksiyalar</h2>
+    
+    <ul>
+        <li>✅ Bank API inteqrasiyası (avtomatik sync)</li>
+        <li>✅ AI-powered xərc proqnozu (machine learning)</li>
+        <li>✅ Təkrarlanan ödənişlərin avtomatik əlavə olunması</li>
+        <li>✅ Multi-currency real-time rates</li>
+        <li>✅ PDF hesabat (Excel ilə yanaşı)</li>
+        <li>✅ SMS/Email bildirişləri (limit aşıldıqda)</li>
+        <li>✅ Təqvim inteqrasiyası (ödəniş xatırlatmaları)</li>
+        <li>✅ Export to accounting software</li>
+    </ul>
+</div>
+
+<div class="section" style="text-align: center; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
+    <h2 style="color: white; border: none;">💰 Maliyyəni İdarə Et, Gələcəyini Qur!</h2>
+    <p>Smart Finance Management ilə hər qəpiyinə nəzarət edin.</p>
+    <p style="opacity: 0.9; margin-top: 20px;">EDU-INSIGHT AI v5.0 | © 2025 Tariyel Talibov</p>
+</div>
+
+</body>
+</html>
+EOF
+
+echo "✅ Maliyyə təlimatı yaradıldı: www/finance_guide.html"

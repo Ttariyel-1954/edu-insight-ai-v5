@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maliyyə - Praktik Terminal Təlimatı</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.35);
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .lesson {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        .lesson h2 {
+            color: #10b981;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 3px solid #10b981;
+            padding-bottom: 10px;
+        }
+        .lesson h3 {
+            color: #059669;
+            font-size: 1.4em;
+            margin-top: 20px;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+        .copy-btn:hover {
+            background: #059669;
+        }
+        .explain {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .explain strong {
+            color: #856404;
+        }
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #10b981;
+            color: white;
+            font-weight: 600;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        .badge-income {
+            background: #10b981;
+            color: white;
+        }
+        .badge-expense {
+            background: #ef4444;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>💰 Maliyyə Modulu</h1>
+    <p>Terminal ilə Praktik İdarəetmə Təlimatı</p>
+</div>
+
+<div class="lesson">
+    <h2>📊 Hazırlıq - Database Strukturu</h2>
+    
+    <h3>1. Maliyyə Table-larını Yoxla</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai
+sqlite3 data/databases/edu_insight.db << 'EOF'
+.tables
+SELECT COUNT(*) || ' əməliyyat' FROM transactions;
+SELECT COUNT(*) || ' büdcə limiti' FROM budgets;
+SELECT COUNT(*) || ' yığım hədəfi' FROM savings_goals;
+EOF
+    </div>
+    
+    <div class="explain">
+        <strong>📝 İzah:</strong><br>
+        • <code>transactions</code> - Bütün gəlir və xərc əməliyyatları<br>
+        • <code>budgets</code> - Kateqoriya üzrə aylıq limitlər<br>
+        • <code>savings_goals</code> - Yığım hədəfləri<br>
+        • <code>recurring_payments</code> - Təkrarlanan ödənişlər
+    </div>
+
+    <h3>2. Database Strukturu</h3>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Table</th>
+                <th>Əsas Sahələr</th>
+                <th>Məqsəd</th>
+            </tr>
+            <tr>
+                <td><strong>transactions</strong></td>
+                <td>date, amount, type, category, currency</td>
+                <td>Gəlir/Xərc əməliyyatları</td>
+            </tr>
+            <tr>
+                <td><strong>budgets</strong></td>
+                <td>category, monthly_limit, currency</td>
+                <td>Aylıq büdcə limitləri</td>
+            </tr>
+            <tr>
+                <td><strong>savings_goals</strong></td>
+                <td>goal_name, target_amount, current_amount</td>
+                <td>Yığım hədəfləri</td>
+            </tr>
+            <tr>
+                <td><strong>recurring_payments</strong></td>
+                <td>title, amount, day_of_month</td>
+                <td>Təkrarlanan ödənişlər</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>💵 DƏRS 1: Əməliyyat Əlavə Et</h2>
+    
+    <h3>Kateqoriyalar</h3>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Kateqoriya</th>
+                <th>Tip</th>
+                <th>Nümunələr</th>
+            </tr>
+            <tr>
+                <td>Salary</td>
+                <td><span class="badge badge-income">Gəlir</span></td>
+                <td>Maaş, bonus, əlavə iş</td>
+            </tr>
+            <tr>
+                <td>Food</td>
+                <td><span class="badge badge-expense">Xərc</span></td>
+                <td>Market, restoran, bufet</td>
+            </tr>
+            <tr>
+                <td>Transport</td>
+                <td><span class="badge badge-expense">Xərc</span></td>
+                <td>Taksi, metro, benzin</td>
+            </tr>
+            <tr>
+                <td>Bills</td>
+                <td><span class="badge badge-expense">Xərc</span></td>
+                <td>Elektrik, su, qaz, internet</td>
+            </tr>
+            <tr>
+                <td>Shopping</td>
+                <td><span class="badge badge-expense">Xərc</span></td>
+                <td>Geyim, aksesuar, məişət</td>
+            </tr>
+            <tr>
+                <td>Healthcare</td>
+                <td><span class="badge badge-expense">Xərc</span></td>
+                <td>Dərman, həkim, klinika</td>
+            </tr>
+            <tr>
+                <td>Education</td>
+                <td><span class="badge badge-expense">Xərc</span></td>
+                <td>Kitab, kurs, təlim</td>
+            </tr>
+            <tr>
+                <td>Entertainment</td>
+                <td><span class="badge badge-expense">Xərc</span></td>
+                <td>Kino, konsert, hobbi</td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>Nümunə 1: Gəlir Əlavə Et (Maaş)</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO transactions (date, amount, type, category, description, currency, payment_method)
+VALUES (
+  date('now'),
+  2500,
+  'income',
+  'Salary',
+  'Dekabr maaşı',
+  'AZN',
+  'bank_transfer'
+);
+
+SELECT 
+  id,
+  date,
+  amount || ' ' || currency as mebleg,
+  category,
+  description
+FROM transactions
+ORDER BY id DESC
+LIMIT 1;
+EOF
+    </div>
+
+    <h3>Nümunə 2: Xərc Əlavə Et (Market)</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO transactions (date, amount, type, category, description, currency, payment_method)
+VALUES (
+  date('now'),
+  85.50,
+  'expense',
+  'Food',
+  'Bravo market - həftəlik alış-veriş',
+  'AZN',
+  'card'
+);
+EOF
+    </div>
+
+    <h3>Nümunə 3: Çoxlu Əməliyyat</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO transactions (date, amount, type, category, description, currency, payment_method)
+VALUES 
+  (date('now'), 15, 'expense', 'Transport', 'Taksi - evə', 'AZN', 'cash'),
+  (date('now'), 12, 'expense', 'Food', 'Nahar - bufet', 'AZN', 'cash'),
+  (date('now'), 45, 'expense', 'Bills', 'Azercell nömrə', 'AZN', 'card'),
+  (date('now', '-1 day'), 120, 'expense', 'Shopping', 'Geyim - LC Waikiki', 'AZN', 'card');
+
+SELECT 'Əlavə olundu: ' || changes() || ' əməliyyat';
+EOF
+    </div>
+
+    <div class="tip">
+        <strong>💡 Ödəniş Üsulları:</strong><br>
+        • <code>cash</code> - Nağd pul<br>
+        • <code>card</code> - Kart<br>
+        • <code>bank_transfer</code> - Bank köçürməsi<br>
+        • <code>other</code> - Digər
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>📊 DƏRS 2: Statistika və Hesabatlar</h2>
+    
+    <h3>Aylıq Xülasə</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  strftime('%Y-%m', date) as ay,
+  SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as gelir,
+  SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as xerc,
+  SUM(CASE WHEN type = 'income' THEN amount ELSE -amount END) as balans
+FROM transactions
+WHERE strftime('%Y-%m', date) = strftime('%Y-%m', 'now')
+GROUP BY strftime('%Y-%m', date);
+EOF
+    </div>
+
+    <h3>Kateqoriya üzrə Xərclər</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  category as kateqoriya,
+  COUNT(*) as say,
+  SUM(amount) as umumi,
+  ROUND(AVG(amount), 2) as ortalama,
+  ROUND(SUM(amount) * 100.0 / (SELECT SUM(amount) FROM transactions WHERE type='expense' AND strftime('%Y-%m', date) = strftime('%Y-%m', 'now')), 1) || '%' as faiz
+FROM transactions
+WHERE type = 'expense'
+  AND strftime('%Y-%m', date) = strftime('%Y-%m', 'now')
+GROUP BY category
+ORDER BY SUM(amount) DESC;
+EOF
+    </div>
+
+    <h3>Son 7 Günün Xərcləri</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  date,
+  SUM(amount) as gunluk_xerc,
+  GROUP_CONCAT(category || ': ' || amount, ', ') as detay
+FROM transactions
+WHERE type = 'expense'
+  AND date >= date('now', '-7 days')
+GROUP BY date
+ORDER BY date DESC;
+EOF
+    </div>
+
+    <h3>Ən Böyük Xərclər (Top 10)</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  date,
+  category,
+  amount,
+  description
+FROM transactions
+WHERE type = 'expense'
+ORDER BY amount DESC
+LIMIT 10;
+EOF
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🎯 DƏRS 3: Büdcə İdarəetməsi</h2>
+    
+    <h3>Aylıq Büdcə Təyin Et</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+-- Əvvəlki büdcələri təmizlə
+DELETE FROM budgets;
+
+-- Yeni büdcələr təyin et
+INSERT INTO budgets (category, monthly_limit, currency)
+VALUES 
+  ('Food', 600, 'AZN'),
+  ('Transport', 200, 'AZN'),
+  ('Bills', 350, 'AZN'),
+  ('Shopping', 300, 'AZN'),
+  ('Entertainment', 150, 'AZN'),
+  ('Healthcare', 200, 'AZN'),
+  ('Education', 250, 'AZN');
+
+SELECT 
+  category,
+  monthly_limit || ' ' || currency as limit
+FROM budgets
+ORDER BY monthly_limit DESC;
+EOF
+    </div>
+
+    <h3>Büdcə vs Real Xərc</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  b.category,
+  b.monthly_limit as limit,
+  COALESCE(SUM(t.amount), 0) as xerclendi,
+  b.monthly_limit - COALESCE(SUM(t.amount), 0) as qaliq,
+  ROUND(COALESCE(SUM(t.amount), 0) * 100.0 / b.monthly_limit, 1) || '%' as istifade_faizi
+FROM budgets b
+LEFT JOIN transactions t ON b.category = t.category 
+  AND t.type = 'expense'
+  AND strftime('%Y-%m', t.date) = strftime('%Y-%m', 'now')
+GROUP BY b.category, b.monthly_limit
+ORDER BY istifade_faizi DESC;
+EOF
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Diqqət:</strong> Büdcə limitini aşan kateqoriyalar üçün xəbərdarlıq!
+    </div>
+
+    <h3>Limit Aşılan Kateqoriyalar</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  b.category,
+  b.monthly_limit as limit,
+  SUM(t.amount) as xerclendi,
+  SUM(t.amount) - b.monthly_limit as ashim,
+  ROUND((SUM(t.amount) - b.monthly_limit) * 100.0 / b.monthly_limit, 1) || '%' as ashim_faizi
+FROM budgets b
+JOIN transactions t ON b.category = t.category 
+  AND t.type = 'expense'
+  AND strftime('%Y-%m', t.date) = strftime('%Y-%m', 'now')
+GROUP BY b.category, b.monthly_limit
+HAVING SUM(t.amount) > b.monthly_limit
+ORDER BY ashim DESC;
+EOF
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>💎 DƏRS 4: Yığım Hədəfləri</h2>
+    
+    <h3>Yeni Yığım Hədəfi Yarat</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO savings_goals (goal_name, target_amount, current_amount, deadline, status)
+VALUES 
+  ('MacBook Pro alışı', 5000, 1200, '2025-06-01', 'active'),
+  ('Yay tətili - Türkiyə', 3000, 800, '2025-07-15', 'active'),
+  ('Fövqəladə fond', 2000, 500, '2025-12-31', 'active');
+
+SELECT 
+  id,
+  goal_name,
+  target_amount,
+  current_amount,
+  ROUND(current_amount * 100.0 / target_amount, 1) || '%' as progress
+FROM savings_goals
+WHERE status = 'active';
+EOF
+    </div>
+
+    <h3>Yığıma Pul Əlavə Et</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+-- MacBook hədəfinə 300 AZN əlavə et
+UPDATE savings_goals
+SET current_amount = current_amount + 300
+WHERE goal_name LIKE '%MacBook%'
+  AND status = 'active';
+
+-- Progress yoxla
+SELECT 
+  goal_name,
+  current_amount || ' / ' || target_amount as progress_mebleg,
+  ROUND(current_amount * 100.0 / target_amount, 1) || '%' as progress_faiz,
+  target_amount - current_amount as qaliq
+FROM savings_goals
+WHERE goal_name LIKE '%MacBook%';
+EOF
+    </div>
+
+    <h3>Tamamlanmış Hədəflər</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+-- Tamamlanmış hədəfləri işarələ (100%-ə çatanlar)
+UPDATE savings_goals
+SET status = 'completed'
+WHERE current_amount >= target_amount
+  AND status = 'active';
+
+-- Bütün hədəflər
+SELECT 
+  goal_name,
+  CASE status 
+    WHEN 'active' THEN '🎯 Aktiv'
+    WHEN 'completed' THEN '✅ Tamamlandı'
+  END as veziyyet,
+  current_amount || ' / ' || target_amount as progress
+FROM savings_goals
+ORDER BY status, id;
+EOF
+    </div>
+
+    <div class="success">
+        <strong>✅ Uğur!</strong> Hədəfinizə bir addım daha yaxınlaşdınız!
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🔁 DƏRS 5: Təkrarlanan Ödənişlər</h2>
+    
+    <h3>Təkrarlanan Ödəniş Əlavə Et</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+INSERT INTO recurring_payments (title, amount, category, day_of_month, type, active)
+VALUES 
+  ('Elektrik', 80, 'Bills', 5, 'expense', 1),
+  ('Su', 25, 'Bills', 10, 'expense', 1),
+  ('İnternet', 45, 'Bills', 1, 'expense', 1),
+  ('Spotify', 12, 'Entertainment', 15, 'expense', 1),
+  ('Netflix', 25, 'Entertainment', 20, 'expense', 1);
+
+SELECT 
+  title,
+  amount || ' AZN' as mebleg,
+  'Hər ayın ' || day_of_month || '-i' as tarix
+FROM recurring_payments
+WHERE active = 1
+ORDER BY day_of_month;
+EOF
+    </div>
+
+    <h3>Aylıq Təkrarlanan Xərclər Cəmi</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  category,
+  COUNT(*) as say,
+  SUM(amount) as aylig_xerc
+FROM recurring_payments
+WHERE active = 1
+GROUP BY category
+UNION ALL
+SELECT 
+  'ÜMUMI',
+  COUNT(*),
+  SUM(amount)
+FROM recurring_payments
+WHERE active = 1
+ORDER BY aylig_xerc DESC;
+EOF
+    </div>
+
+    <div class="tip">
+        <strong>💡 Avtomatlaşdırma:</strong> Gələcək versiyalarda sistem avtomatik olaraq hər ayın müəyyən günündə bu ödənişləri əlavə edəcək.
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>📈 DƏRS 6: Tendensiya Analizi</h2>
+    
+    <h3>Son 6 Ayın Aylıq Xərcləri</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  strftime('%Y-%m', date) as ay,
+  SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as gelir,
+  SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as xerc,
+  SUM(CASE WHEN type = 'income' THEN amount ELSE -amount END) as balans
+FROM transactions
+WHERE date >= date('now', '-6 months')
+GROUP BY strftime('%Y-%m', date)
+ORDER BY ay DESC;
+EOF
+    </div>
+
+    <h3>Kateqoriya üzrə Aylıq Dəyişim</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  category,
+  strftime('%Y-%m', date) as ay,
+  SUM(amount) as xerc
+FROM transactions
+WHERE type = 'expense'
+  AND date >= date('now', '-6 months')
+GROUP BY category, strftime('%Y-%m', date)
+ORDER BY category, ay DESC;
+EOF
+    </div>
+
+    <h3>Ortalama Aylıq Xərc (Son 3 Ay)</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+SELECT 
+  category,
+  ROUND(AVG(monthly_expense), 2) as ortalama_aylig
+FROM (
+  SELECT 
+    category,
+    strftime('%Y-%m', date) as month,
+    SUM(amount) as monthly_expense
+  FROM transactions
+  WHERE type = 'expense'
+    AND date >= date('now', '-3 months')
+  GROUP BY category, strftime('%Y-%m', date)
+)
+GROUP BY category
+ORDER BY ortalama_aylig DESC;
+EOF
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🧹 DƏRS 7: Təmizləmə və Export</h2>
+    
+    <h3>Köhnə Əməliyyatları Arxivlə</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+sqlite3 data/databases/edu_insight.db << 'EOF'
+-- 1 ildən köhnə əməliyyatları say
+SELECT 'Arxivləşəcək: ' || COUNT(*) || ' əməliyyat' 
+FROM transactions 
+WHERE date < date('now', '-1 year');
+
+-- Silinməzdən əvvəl backup götür!
+EOF
+    </div>
+
+    <h3>CSV Export (Excel üçün)</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai
+sqlite3 -header -csv data/databases/edu_insight.db "SELECT * FROM transactions WHERE strftime('%Y-%m', date) = strftime('%Y-%m', 'now');" > "data/reports/transactions_$(date +%Y%m).csv"
+echo "✅ Export: data/reports/transactions_$(date +%Y%m).csv"
+    </div>
+
+    <h3>Aylıq Hesabat Export</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai
+sqlite3 -header -csv data/databases/edu_insight.db << 'EOF' > "data/reports/monthly_summary_$(date +%Y%m).csv"
+SELECT 
+  category,
+  COUNT(*) as emeliyyat_sayi,
+  SUM(amount) as umumi_xerc,
+  ROUND(AVG(amount), 2) as ortalama,
+  MAX(amount) as en_boyuk
+FROM transactions
+WHERE type = 'expense'
+  AND strftime('%Y-%m', date) = strftime('%Y-%m', 'now')
+GROUP BY category;
+EOF
+echo "✅ Export: data/reports/monthly_summary_$(date +%Y%m).csv"
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>🚀 Tez Əlçatan Komandalar</h2>
+    
+    <h3>Bu Günün Xərcləri</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai && sqlite3 data/databases/edu_insight.db "SELECT category || ': ' || amount || ' AZN - ' || description FROM transactions WHERE date = date('now') AND type='expense';"
+    </div>
+
+    <h3>Bu Ay Neçə Xərcləmişəm?</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai && sqlite3 data/databases/edu_insight.db "SELECT SUM(amount) || ' AZN xərclənib' FROM transactions WHERE strftime('%Y-%m', date) = strftime('%Y-%m', 'now') AND type='expense';"
+    </div>
+
+    <h3>Balans (Bu Ay)</h3>
+    <div class="code-block">
+        <button class="copy-btn" onclick="copyCode(this)">Köçür</button>
+cd ~/Desktop/edu-insight-ai && sqlite3 data/databases/edu_insight.db "SELECT 'Gəlir: ' || SUM(CASE WHEN type='income' THEN amount ELSE 0 END) || ' AZN, Xərc: ' || SUM(CASE WHEN type='expense' THEN amount ELSE 0 END) || ' AZN, Balans: ' || SUM(CASE WHEN type='income' THEN amount ELSE -amount END) || ' AZN' FROM transactions WHERE strftime('%Y-%m', date) = strftime('%Y-%m', 'now');"
+    </div>
+</div>
+
+<div class="lesson" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
+    <h2 style="color: white; border-bottom-color: white;">🎓 Xülasə</h2>
+    
+    <h3 style="color: white;">Öyrəndiklər:</h3>
+    <ul style="font-size: 1.1em;">
+        <li>✅ Gəlir və xərc əməliyyatları</li>
+        <li>✅ Aylıq büdcə təyin etmək</li>
+        <li>✅ Büdcə vs real xərc müqayisəsi</li>
+        <li>✅ Yığım hədəfləri yaratmaq</li>
+        <li>✅ Təkrarlanan ödənişlər</li>
+        <li>✅ Kateqoriya üzrə analiz</li>
+        <li>✅ Tendensiya və proqnoz</li>
+        <li>✅ CSV export və hesabatlar</li>
+    </ul>
+
+    <div style="text-align: center; margin-top: 30px; opacity: 0.9;">
+        <p style="font-size: 1.2em;">💰 Maliyyəni İdarə Et, Gələcəyini Qur!</p>
+        <p>EDU-INSIGHT AI v5.0 | © 2025 Tariyel Talibov</p>
+    </div>
+</div>
+
+<script>
+function copyCode(button) {
+    const codeBlock = button.parentElement;
+    const code = codeBlock.textContent.replace('Köçür', '').trim();
+    
+    navigator.clipboard.writeText(code).then(() => {
+        button.textContent = '✅ Köçürüldü!';
+        button.style.background = '#28a745';
+        
+        setTimeout(() => {
+            button.textContent = 'Köçür';
+            button.style.background = '#10b981';
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>
